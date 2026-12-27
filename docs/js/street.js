@@ -1,6 +1,6 @@
 // Everything in the city that stands still. All of it is drawn here from blocks, no pictures are loaded.
 // x is the place on the street, `b` the line the houses stand on.
-import { clamp, seeded, textWidth } from './pixel.js?eeff072f'
+import { clamp, seeded, textWidth } from './pixel.js?613af16c'
 
 export const WORLD = { from: -150, to: 680 }
 

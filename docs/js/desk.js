@@ -1,6 +1,6 @@
 // The picture at the end of the page: the same window, from the inside. Night work, tea and a cat.
-import { Paint, clamp, lightAt, seeded, sunHours, tashkentNow } from './pixel.js?eeff072f'
-import { farHouses } from './street.js?eeff072f'
+import { Paint, clamp, lightAt, seeded, sunHours, tashkentNow } from './pixel.js?613af16c'
+import { farHouses } from './street.js?613af16c'
 
 const PANE = { x: 62, y: 16, w: 92, h: 60 }
 const OK = '#3ddc97'

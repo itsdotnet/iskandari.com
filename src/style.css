@@ -144,8 +144,8 @@ img, canvas, svg { display: block; max-width: 100% }
 .time [data-now][data-away] { visibility: visible }
 .time [data-pause] { display: grid; place-items: center }
 .time [data-pause] svg { width: 16px; height: 16px }
-.time [data-pause] .play, .time [aria-pressed='true'] .stop { display: none }
-.time [aria-pressed='true'] .play { display: block }
+.time [data-pause] .play, .time [data-still] .stop { display: none }
+.time [data-still] .play { display: block }
 
 /* ---------- sections ---------- */
 

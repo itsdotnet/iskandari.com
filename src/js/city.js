@@ -534,7 +534,7 @@ export const startCity = (root) => {
 
   slider.addEventListener('input', () => { chosen = Number(slider.value); requestAnimationFrame(() => { repaint(); showClock(); draw() }) })
   nowButton.addEventListener('click', () => { chosen = null; repaint(); showClock(); draw() })
-  const showPause = () => { pauseButton.setAttribute('aria-pressed', String(!playing)); pauseButton.setAttribute('aria-label', playing ? pauseButton.dataset.stop : pauseButton.dataset.go) }
+  const showPause = () => { pauseButton.toggleAttribute('data-still', !playing); pauseButton.setAttribute('aria-label', playing ? pauseButton.dataset.stop : pauseButton.dataset.go) }
   pauseButton.addEventListener('click', () => { playing = !playing; showPause(); run() })
   new ResizeObserver(resize).observe(root)
   new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; run() }).observe(root)

@@ -1,6 +1,6 @@
 // The living city on the first screen: Tashkent at the hour it really is there, and four of my programs at work on one street.
-import { Paint, clamp, lightAt, mixHex, seeded, sunHours, tashkentNow } from './pixel.js?eeff072f'
-import { DESK, GATE, HALL, PLACES, WORLD, farHouses, landmarks, mountains, street } from './street.js?eeff072f'
+import { Paint, clamp, lightAt, mixHex, seeded, sunHours, tashkentNow } from './pixel.js?613af16c'
+import { DESK, GATE, HALL, PLACES, WORLD, farHouses, landmarks, mountains, street } from './street.js?613af16c'
 
 const REF = 244 // the place on the street that stands in the middle on a wide screen
 const STAGES = [['aytpos', 6.5], ['xatla', 6.5], ['karvon', 8], ['deskpilot', 6.5], ['me', 6.5]]
@@ -534,7 +534,7 @@ export const startCity = (root) => {
 
   slider.addEventListener('input', () => { chosen = Number(slider.value); requestAnimationFrame(() => { repaint(); showClock(); draw() }) })
   nowButton.addEventListener('click', () => { chosen = null; repaint(); showClock(); draw() })
-  const showPause = () => { pauseButton.setAttribute('aria-pressed', String(!playing)); pauseButton.setAttribute('aria-label', playing ? pauseButton.dataset.stop : pauseButton.dataset.go) }
+  const showPause = () => { pauseButton.toggleAttribute('data-still', !playing); pauseButton.setAttribute('aria-label', playing ? pauseButton.dataset.stop : pauseButton.dataset.go) }
   pauseButton.addEventListener('click', () => { playing = !playing; showPause(); run() })
   new ResizeObserver(resize).observe(root)
   new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; run() }).observe(root)
