@@ -98,9 +98,9 @@ export const work = [
     key: 'milliymock', name: 'MilliyMock', shape: 'wide', own: true,
     kind: t('Online mock exams', 'Onlayn sinov imtihonlari', 'Пробные экзамены онлайн'),
     text: t(
-      'School leavers rehearse the national certificate exam: tests against the clock, essays checked, an explanation for every answer. My part is in the question bank, signing in and the Russian version.',
-      'Abituriyentlar milliy sertifikat imtihonini oldindan sinab ko‘radi: vaqtli testlar, insho tekshiruvi, har bir javobga izoh. Mening hissam: savollar banki, tizimga kirish va ruscha versiya.',
-      'Абитуриенты репетируют экзамен на национальный сертификат: тесты на время, проверка эссе, разбор каждого ответа. Моя часть — банк вопросов, вход в систему и русская версия.',
+      'School leavers rehearse the national certificate exam: tests against the clock, essays checked, an explanation for every answer. My part: the question bank, signing in, the Russian version. We also made an importer that reads PDF and Word files, prepares the questions and puts them into the bank.',
+      'Abituriyentlar milliy sertifikat imtihonini oldindan sinab ko‘radi: vaqtli testlar, insho tekshiruvi, har bir javobga izoh. Mening hissam: savollar banki, tizimga kirish, ruscha versiya. Yana importer qildik: PDF va Word fayllarni o‘qiydi, savollarni tayyorlaydi va bankka kiritadi.',
+      'Абитуриенты репетируют экзамен на национальный сертификат: тесты на время, проверка эссе, разбор каждого ответа. Моя часть — банк вопросов, вход в систему, русская версия. Ещё мы сделали импортёр: он читает файлы PDF и Word, готовит вопросы и заносит их в банк.',
     ),
     stack: ['.NET 8', 'PostgreSQL', 'Vue 3', 'Tailwind CSS'],
     shot: 'milliymock-home', phone: 'milliymock-phone', languages: 'uz-ru',

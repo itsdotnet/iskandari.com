@@ -303,6 +303,8 @@ a:hover > .arrow { transform: translateX(4px); color: var(--accent) }
   .stage .screen { left: 16px; top: 16px; width: 560px; max-width: none }
   .stage .screen + .phone { right: 16px; width: 144px; top: 72px; border-radius: 20px; box-shadow: 0 0 0 4px #10151a, 0 24px 48px -16px rgb(15 19 17 / .5) }
   .stage .phone { width: 216px; margin-left: -108px }
+  #milliymock .screen { display: none } /* its middle would peek out from behind the phone */
+  #milliymock .phone { left: 50%; right: auto; top: 40px; width: 216px; margin-left: -108px; border-radius: 28px; box-shadow: 0 0 0 6px #10151a, 0 24px 48px -16px rgb(15 19 17 / .5) }
   .can a { gap: 16px; padding: 16px; min-height: 104px }
   .can .icon { width: 48px; height: 48px }
   .me .photo { min-height: 0; aspect-ratio: 1; border-radius: var(--r-m) }
