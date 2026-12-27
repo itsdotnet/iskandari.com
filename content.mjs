@@ -6,7 +6,7 @@ export const LANGS = ['en', 'uz', 'ru']
 export const LANG_NAMES = { en: 'English', uz: 'O‘zbekcha', ru: 'Русский' }
 
 export const LINKS = {
-  write: 'https://t.me/tamalsoft_admin', // the button "Write to me" everywhere on the site
+  write: 'https://t.me/kodirov_iskandar', // the button "Write to me" everywhere on the site
   github: 'https://github.com/itsdotnet',
   linkedin: 'https://www.linkedin.com/in/itsdotnet/',
   x: 'https://x.com/its_dotnet',
