@@ -54,7 +54,7 @@ const person = (lang) => ({
 
 const jsonld = (page, lang) => {
   const url = `${SITE}/${page.path(lang)}`
-  const base = { '@id': url, url, name: page.title[lang], description: page.description[lang], inLanguage: lang, dateModified: today }
+  const base = { '@id': url, url, name: page.title[lang], description: page.description[lang], inLanguage: lang, dateModified: `${today}T00:00:00+05:00` }
   const graph = page.key === 'home'
     ? [{ '@type': 'WebSite', '@id': `${SITE}/#site`, url: `${SITE}/`, name: 'Iskandar Qodirov', alternateName: 'iskandari.com' }, { '@type': 'ProfilePage', ...base, mainEntity: person(lang) }]
     : [
