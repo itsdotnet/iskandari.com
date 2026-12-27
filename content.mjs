@@ -179,8 +179,8 @@ export const work = [
 export const story = [
   { year: '2022', text: t('I start learning to program at Najot Ta’lim in Tashkent. First C, then Python.', 'Toshkentdagi Najot Ta’limda dasturlashni o‘rganishni boshladim. Avval C, keyin Python.', 'Начинаю учиться программированию в Najot Ta’lim, Ташкент. Сначала C, потом Python.') },
   { year: '2023', text: t('Half a year of the .NET course there, and the first job: .NET developer at Neetron.', 'O‘sha yerda yarim yillik .NET kursi va birinchi ish: Neetron’da .NET dasturchi.', 'Там же полгода курса .NET и первая работа: .NET-разработчик в Neetron.') },
-  { year: '2024', text: t('Backend developer at Azhar: APIs, databases, code reviews with the team.', 'Azhar’da backend dasturchi: API, ma’lumotlar bazasi, jamoa bilan kod tekshiruvi.', 'Бэкенд-разработчик в Azhar: API, базы данных, код-ревью вместе с командой.') },
-  { year: '2026', text: t('Team work: MilliyMock, and at Tamal Soft Karvon, Xatla, Aytpos and Deskpilot.', 'Jamoada ishlash: MilliyMock, Tamal Soft’da esa Karvon, Xatla, Aytpos va Deskpilot.', 'Работа в команде: MilliyMock, а в Tamal Soft — Karvon, Xatla, Aytpos и Deskpilot.') },
+  { year: '2024', text: t('Since November, 1C specialist at Pharma Cosmos, a chain of pharmacies: invoices, marking codes, stock differences.', 'Noyabrdan beri Pharma Cosmos dorixonalar tarmog‘ida 1C mutaxassisiman: fakturalar, markirovka kodlari, tovar farqlari.', 'С ноября — специалист по 1С в аптечной сети Pharma Cosmos: фактуры, коды маркировки, расхождения по товару.') },
+  { year: '2026', text: t('Deskpilot takes over the checks from that work. In teams: MilliyMock, and at Tamal Soft Karvon, Xatla and Aytpos.', 'Deskpilot shu ishdagi tekshiruvlarni o‘z zimmasiga oldi. Jamoalarda: MilliyMock, Tamal Soft’da esa Karvon, Xatla va Aytpos.', 'Deskpilot берёт на себя проверки из этой работы. В командах: MilliyMock, а в Tamal Soft — Karvon, Xatla и Aytpos.') },
 ]
 
 /* ---------- pages for each kind of work ---------- */
@@ -406,9 +406,9 @@ export const cv = {
   place: t('Tashkent, Uzbekistan', 'Toshkent, O‘zbekiston', 'Ташкент, Узбекистан'),
   contacts: t('Contacts', 'Aloqa', 'Контакты'),
   summary: t(
-    'I work on software that warehouses, shops and drivers use all day: the API, the screens, the exchange with 1C and the server under it all.',
-    'Ombor, do‘kon va haydovchilar kun bo‘yi ishlatadigan dasturlar ustida ishlayman: API, ekranlar, 1C bilan almashinuv va hammasi turgan server.',
-    'Работаю над программами, которыми весь день пользуются склады, магазины и водители: API, экраны, обмен с 1С и сервер, на котором всё это держится.',
+    'Two years inside the 1C of a pharmacy chain. I also work on the software that takes this kind of work off people’s hands: the API, the screens, the exchange with 1C, the server.',
+    'Ikki yildan beri dorixonalar tarmog‘ining 1C’sida ishlayman. Shunday ishni odamlar zimmasidan oladigan dasturlar ustida ham ishlayman: API, ekranlar, 1C bilan almashinuv, server.',
+    'Два года работаю в 1С аптечной сети. Работаю и над программами, которые снимают такую работу с людей: API, экраны, обмен с 1С, сервер.',
   ),
   experience: t('Experience', 'Ish tajribasi', 'Опыт работы'),
   now: t('now', 'hozir', 'настоящее время'),
@@ -454,11 +454,6 @@ export const cv = {
           'Qurilish mollari do‘konlari uchun kassa. Sotuvchi buyurtmani aytadi, chek o‘zi to‘ladi; internetsiz ham sotaveradi. 547 ta avtomatik test.',
           'Касса для строительных магазинов. Продавец произносит заказ, и чек заполняется сам; продаёт и без интернета. 547 автотестов.',
         ), 'React, PostgreSQL', 'https://demo.aytpos.uz/'],
-        ['Deskpilot', t(
-          'Finds every new goods receipt in 1C within five minutes, runs seven checks on it and reports to Telegram with an Excel file.',
-          '1C’dagi har bir yangi kirimni besh daqiqa ichida topadi, yetti xil tekshiradi va Excel fayl bilan Telegram’ga hisobot beradi.',
-          'За пять минут находит в 1С каждый новый приход, делает семь проверок и присылает отчёт в Telegram с файлом Excel.',
-        ), 'Python, 1C COM'],
         ['Savodim', t(
           'The site of a course that teaches Arabic from zero, with 77 free video lessons.',
           'Arab tilini noldan o‘rgatadigan kurs sayti, 77 ta bepul videodars bilan.',
@@ -472,12 +467,20 @@ export const cv = {
       ],
     },
     {
-      from: '2024', role: t('.NET backend developer', '.NET backend dasturchi', '.NET бэкенд-разработчик'), company: 'Azhar',
-      did: [[null, t(
-        'Worked on the core of the backend, its data model and APIs, with the frontend team; reviewed code.',
-        'Frontend jamoasi bilan backendning asosi, ma’lumotlar modeli va API ustida ishladim, kod tekshirdim.',
-        'С фронтенд-командой работал над основой бэкенда, моделью данных и API, проверял код коллег.',
-      )]],
+      from: '2024', to: 'now', role: t('1C specialist', '1C mutaxassisi', 'Специалист по 1С'), company: 'Pharma Cosmos',
+      about: t('Chain of pharmacies, Tashkent', 'Dorixonalar tarmog‘i, Toshkent', 'Сеть аптек, Ташкент'),
+      did: [
+        [null, t(
+          'Handle invoices, Asl Belgisi marking and IKPU codes in 1C, and trace the differences between invoice and shelf.',
+          '1C’da faktura, Asl Belgisi markirovkasi va IKPU kodlarini yuritaman, faktura va javon farqlarini aniqlayman.',
+          'Веду в 1С фактуры, маркировку Asl Belgisi и коды ИКПУ, разбираю расхождения между фактурой и полкой.',
+        )],
+        ['Deskpilot', t(
+          'Turned those checks into a program: it finds every new goods receipt within five minutes, runs seven checks and reports to Telegram with an Excel file.',
+          'Shu tekshiruvlarni dasturga aylantirdim: har bir yangi kirimni besh daqiqa ichida topadi, yetti xil tekshiradi va Excel fayl bilan Telegram’ga hisobot beradi.',
+          'Превратил эти проверки в программу: за пять минут находит каждый новый приход, делает семь проверок и присылает отчёт в Telegram с файлом Excel.',
+        ), 'Python, 1C COM'],
+      ],
     },
     {
       from: '2023', to: '2024', role: t('.NET developer', '.NET dasturchi', '.NET-разработчик'), company: 'Neetron',

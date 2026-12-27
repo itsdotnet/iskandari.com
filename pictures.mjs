@@ -1,11 +1,11 @@
 // Pictures for links in chats and the CV as PDF, made from the finished pages:
 // node build.mjs && node pictures.mjs && node build.mjs. Needs Edge or Chromium on the computer.
 import { spawn } from 'node:child_process'
-import { mkdir, writeFile } from 'node:fs/promises'
+import { mkdir, readFile, writeFile } from 'node:fs/promises'
 import { PDFDocument } from 'pdf-lib'
 import { chromium } from 'playwright-core'
 import sharp from 'sharp'
-import { LANGS, NAME, cv } from './content.mjs'
+import { LANGS, NAME, cv, ui } from './content.mjs'
 
 const port = 4713
 const server = spawn(process.execPath, ['serve.mjs', 'docs', String(port)], { stdio: 'ignore' })
@@ -30,6 +30,17 @@ for (const lang of LANGS) {
   pdf.setKeywords(cv.groups.flatMap(([, list]) => (typeof list === 'string' ? list : list[lang]).split(', ')))
   await writeFile(`src/cv/iskandar-qodirov-${lang}.pdf`, await pdf.save())
   await page.close()
+
+  const city = { en: 'Tashkent', uz: 'Toshkent', ru: 'Ташкент' }[lang], role = ui.role[lang].split(' · ')[0]
+  const table = await browser.newPage({ viewport: { width: 1000, height: 600 }, deviceScaleFactor: 2 })
+  await table.route('**/card', async (r) => r.fulfill({ contentType: 'text/html', body: (await readFile('src/card.html', 'utf8')).replace('{city}', city).replace('{role}', role).replace('{name}', NAME[lang]) }))
+  await table.goto(`http://localhost:${port}/card`)
+  await table.evaluate(() => document.fonts.ready)
+  const card = await table.screenshot({ omitBackground: true })
+  await sharp({ create: { width: 2400, height: 1260, channels: 3, background: '#e9ebe8' } }).composite([{ input: card, left: 200, top: 54 }]).toBuffer({ resolveWithObject: true })
+    .then(({ data, info }) => sharp(data, { raw: info }).resize(1200, 630).jpeg({ quality: 90, mozjpeg: true }).toFile(`src/img/card-${lang}.jpg`))
+  if (lang === 'en') await sharp(card).extract({ left: 88, top: 56, width: 1824, height: 1120 }).webp({ quality: 90, alphaQuality: 90 }).toFile('src/img/card.webp')
+  await table.close()
 }
 await browser.close()
 server.kill()

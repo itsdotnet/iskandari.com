@@ -45,7 +45,7 @@ const person = (lang) => ({
   url: `${SITE}/${root(lang)}`,
   image: `${SITE}/img/iskandar-qodirov.jpg`,
   address: { '@type': 'PostalAddress', addressLocality: { en: 'Tashkent', uz: 'Toshkent', ru: 'Ташкент' }[lang], addressCountry: 'UZ' },
-  worksFor: { '@type': 'Organization', name: 'Tamal Soft', url: LINKS.company },
+  worksFor: [{ '@type': 'Organization', name: 'Tamal Soft', url: LINKS.company }, { '@type': 'Organization', name: 'Pharma Cosmos' }],
   knowsAbout: ['1C:Enterprise', '.NET', 'C#', 'ASP.NET Core', 'PostgreSQL', 'React', 'TypeScript', 'Python', 'Telegram bots', 'Telegram Mini Apps', 'Linux', 'Docker'],
   alumniOf: { '@type': 'EducationalOrganization', name: 'Najot Ta’lim', url: 'https://najottalim.uz/' },
   knowsLanguage: ['uz', 'en', 'ru'],
@@ -101,7 +101,7 @@ ${LANGS.map((l) => `<link rel="alternate" hreflang="${l}" href="${url(l)}">`).jo
 <meta property="og:description" content="${esc(page.description[lang])}">
 <meta property="og:url" content="${url(lang)}">
 <meta property="og:locale" content="${{ en: 'en_US', uz: 'uz_UZ', ru: 'ru_RU' }[lang]}">
-<meta property="og:image" content="${SITE}/img/og-${lang}.jpg">
+<meta property="og:image" content="${SITE}/img/${page.key === 'cv' ? 'card' : 'og'}-${lang}.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
@@ -215,7 +215,7 @@ const when = (item, lang) => `<p class="when">${item.from}${item.to ? ` – ${it
 const shown = (u) => u.replace(/^https:\/\/(www\.)?/, '').replace(/\/$/, '')
 const cvHead = (item, lang) => `<div class="post"><h3>${item.role[lang]}, <span>${item.company}</span></h3>${when(item, lang)}</div>`
 
-const cvJob = (job, lang) => `<li>${cvHead(job, lang)}${job.about ? `<p class="about"><a href="${job.link}">${shown(job.link)}</a> ${job.about[lang]}</p>` : ''}
+const cvJob = (job, lang) => `<li>${cvHead(job, lang)}${job.about ? `<p class="about">${job.link ? `<a href="${job.link}">${shown(job.link)}</a> ` : ''}${job.about[lang]}</p>` : ''}
 <ul>${job.did.map(([name, text, stack, link]) => `<li>${name ? `<b>${link ? `<a href="${link}">${name}</a>` : words(name, lang)}.</b> ` : ''}${text[lang]}${stack ? ` <span class="with">${stack}</span>` : ''}</li>`).join('')}</ul>${job.stack ? `<p class="with">${job.stack}</p>` : ''}</li>`
 
 const cvBody = (lang) => (to) => `<div class="text"><div class="bar-cv">${button(to(`cv/iskandar-qodirov-${lang}.pdf`), cv.download[lang], 'main', 'download')}</div>
@@ -236,7 +236,7 @@ const write = async (path, text) => {
 
 await rm(out, { recursive: true, force: true })
 await mkdir(out, { recursive: true })
-await cp(join(here, 'src'), out, { recursive: true, filter: (f) => !/try\.html$/.test(f) })
+await cp(join(here, 'src'), out, { recursive: true, filter: (f) => !/(try|card)\.html$/.test(f) })
 await mkdir(join(out, 'fonts'), { recursive: true })
 for (const [family, part] of [['geist', 'latin'], ['geist', 'cyrillic'], ['geist', 'cyrillic-ext'], ['geist-mono', 'latin'], ['geist-mono', 'cyrillic']]) {
   await cp(join(here, `node_modules/@fontsource-variable/${family}/files/${family}-${part}-wght-normal.woff2`), join(out, `fonts/${family}-${part}.woff2`))

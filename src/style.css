@@ -244,7 +244,7 @@ a:hover > .arrow { transform: translateX(4px); color: var(--accent) }
 .cv::before {
   content: ''; position: absolute; z-index: -1; inset: 0; pointer-events: none; opacity: 0; transition: opacity .6s ease-out;
   --mark: rgb(120 104 62 / .1); background: radial-gradient(circle 300px at var(--x, 50%) var(--y, 50%), var(--mark), transparent);
-  -webkit-mask: url(img/mark.svg) center 62% / 560px no-repeat; mask: url(img/mark.svg) center 62% / 560px no-repeat;
+  -webkit-mask: url(img/mark.svg) center 62% / 620px no-repeat; mask: url(img/mark.svg) center 62% / 620px no-repeat;
 }
 .cv.lit::before { opacity: 1 }
 [data-theme='dark'] .cv::before { --mark: rgb(255 255 255 / .06) }
