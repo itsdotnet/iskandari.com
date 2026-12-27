@@ -1,0 +1,15 @@
+{
+  "name": "iskandari",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "serve": "node serve.mjs"
+  },
+  "devDependencies": {
+    "@fontsource-variable/geist": "^6.0.1",
+    "@fontsource-variable/geist-mono": "^6.0.1",
+    "playwright-core": "^1.66.1",
+    "sharp": "^0.35.6"
+  }
+}
