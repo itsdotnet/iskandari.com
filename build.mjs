@@ -209,11 +209,15 @@ const skillBody = (skill, lang, sizes) => (to) => {
 ${contact(lang)}`
 }
 
+const jobs = (list, lang) => `<ol class="job">${list.map((p) => `<li><h3>${p.name}</h3><div><p>${p.text[lang]}</p><p class="mono">${p.stack.join(' · ')}</p></div></li>`).join('')}</ol>`
+
 const cvBody = (lang) => (to) => `<div class="text"><div class="bar-cv">${button(to(`cv/iskandar-qodirov-${lang}.pdf`), cv.download[lang], 'main', 'download')}</div>
 <article class="cv"><header><div><h1>${esc(NAME[lang])}</h1><p>${ui.role[lang]}</p><ul class="reach" aria-label="${cv.contacts[lang]}">${[['', `${SITE}/${root(lang)}`], ...reach.slice(0, 3)].map(([name, u]) => `<li><a href="${u}">${brands[name] ?? globe}<span>${u.replace(/^https:\/\/(www\.)?/, '').replace(/\/$/, '')}</span></a></li>`).join('')}</ul></div><img src="${to('img/iskandar-qodirov.jpg')}?${stamp}" width="1000" height="1000" alt="${esc(NAME[lang])}"></header>
 <p class="summary">${cv.summary[lang]}</p>
 <h2>${cv.projects[lang]}</h2><p class="quiet where">${cv.company[lang]}</p>
-<ol class="job">${work.map((p) => `<li><h3>${p.name}</h3><div><p>${p.text[lang]}</p><p class="mono">${p.stack.join(' · ')}</p></div></li>`).join('')}</ol>
+${jobs(work.filter((p) => !p.team), lang)}
+<p class="quiet where other">${cv.otherTeam[lang]}</p>
+${jobs(work.filter((p) => p.team), lang)}
 <h2>${cv.skills[lang]}</h2><dl>${cv.groups.map(([name, list]) => `<dt>${words(name, lang)}</dt><dd>${words(list, lang)}</dd>`).join('')}</dl>
 </article></div>`
 

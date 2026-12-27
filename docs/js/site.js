@@ -21,7 +21,7 @@ addEventListener('pointerdown', (e) => { if (lang?.open && !lang.contains(e.targ
 addEventListener('keydown', (e) => { if (e.key === 'Escape' && lang?.open) { lang.open = false; lang.querySelector('summary').focus() } })
 
 const city = document.querySelector('[data-city]')
-if (city) import('./city.js?cf891613').then(({ startCity }) => startCity(city))
+if (city) import('./city.js?3b0f11e8').then(({ startCity }) => startCity(city))
 // on a phone the lower menu comes when the first screen's own buttons are gone
 const dock = document.querySelector('.dock')
 if (city && dock) new IntersectionObserver(([entry]) => { dock.toggleAttribute('data-away', entry.isIntersecting); dock.inert = entry.isIntersecting }).observe(city.querySelector('.go'))
@@ -29,7 +29,7 @@ const desk = document.querySelector('[data-desk]')
 if (desk) new IntersectionObserver(([entry], watcher) => {
   if (!entry.isIntersecting) return
   watcher.disconnect()
-  import('./desk.js?cf891613').then(({ startDesk }) => startDesk(desk))
+  import('./desk.js?3b0f11e8').then(({ startDesk }) => startDesk(desk))
 }, { rootMargin: '600px' }).observe(desk)
 
 document.querySelector('[data-print]')?.addEventListener('click', () => print())

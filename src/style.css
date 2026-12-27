@@ -244,6 +244,7 @@ a:hover > .arrow { transform: translateX(4px); color: var(--accent) }
 .cv .reach a:hover { color: var(--accent) }
 .cv .reach svg { width: 18px; height: 18px; flex: none }
 .cv .where { margin: -16px 0 24px }
+.cv .where.other { margin-top: 32px }
 .cv .summary { margin-top: 24px; max-width: 44em; font-size: 1.125rem }
 .cv h2 { margin: 48px 0 24px; font-size: 1.5rem }
 .cv .job { display: grid; gap: 24px }
@@ -334,6 +335,7 @@ a:hover > .arrow { transform: translateX(4px); color: var(--accent) }
   .cv h2 { margin: 14pt 0 7pt; font-size: 13pt }
   .cv .summary { margin-top: 8pt; font-size: 10.5pt }
   .cv .where { margin: -4pt 0 8pt }
+  .cv .where.other { margin-top: 10pt }
   .cv .reach { gap: 0 6mm; margin-top: 4pt }
   .cv .reach a { min-height: 0; gap: 1.5mm }
   .cv .reach svg { width: 3.2mm; height: 3.2mm }

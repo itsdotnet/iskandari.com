@@ -74,9 +74,9 @@ export const home = {
   ),
   workTitle: t('Projects I’ve contributed to', 'Men hissa qo‘shgan loyihalar', 'Проекты, в которых я участвую'),
   workText: t(
-    'Made together with the team at Tamal Soft, a software company in Tashkent. Four of them are on the street above.',
-    'Toshkentdagi Tamal Soft jamoasi bilan birga qilingan. To‘rttasi yuqoridagi ko‘chada turibdi.',
-    'Сделаны вместе с командой Tamal Soft, компании-разработчика из Ташкента. Четыре из них стоят на улице выше.',
+    'Made together with the team at Tamal Soft, a software company in Tashkent, and MilliyMock with another team. Four of them are on the street above.',
+    'Toshkentdagi Tamal Soft jamoasi bilan birga qilingan, MilliyMock esa boshqa jamoa bilan. To‘rttasi yuqoridagi ko‘chada turibdi.',
+    'Сделаны вместе с командой Tamal Soft, компании-разработчика из Ташкента, а MilliyMock — с другой командой. Четыре из них стоят на улице выше.',
   ),
   skillsTitle: t('What I can help with', 'Nimada yordam bera olaman', 'С чем могу помочь'),
   aboutTitle: t('How I got here', 'Shu yergacha bo‘lgan yo‘l', 'Как я к этому пришёл'),
@@ -160,13 +160,27 @@ export const work = [
     alt: t('Savodim: the first page with the book covers', 'Savodim: kitob muqovalari turgan bosh sahifa', 'Savodim: главная страница с обложками книг'),
     links: [{ key: 'site', url: 'https://savodim.uz/' }, { key: 'tryDemo', url: 'https://demo.savodim.uz/' }],
   },
+  {
+    key: 'milliymock', name: 'MilliyMock', shape: 'wide', team: 'other',
+    kind: t('Online mock exams · with another team', 'Onlayn sinov imtihonlari · boshqa jamoa bilan', 'Пробные экзамены онлайн · с другой командой'),
+    text: t(
+      'School leavers rehearse the national certificate exam: tests against the clock, essays checked, an explanation for every answer. My part is in the question bank, signing in and the Russian version.',
+      'Abituriyentlar milliy sertifikat imtihonini oldindan sinab ko‘radi: vaqtli testlar, insho tekshiruvi, har bir javobga izoh. Mening hissam: savollar banki, tizimga kirish va ruscha versiya.',
+      'Абитуриенты репетируют экзамен на национальный сертификат: тесты на время, проверка эссе, разбор каждого ответа. Моя часть — банк вопросов, вход в систему и русская версия.',
+    ),
+    stack: ['.NET 8', 'PostgreSQL', 'Vue 3', 'Tailwind CSS'],
+    shot: 'milliymock-home', phone: 'milliymock-phone', languages: 'uz-ru',
+    alt: t('MilliyMock: the first page with a student’s results', 'MilliyMock: o‘quvchi natijalari ko‘rsatilgan bosh sahifa', 'MilliyMock: главная страница с результатами ученика'),
+    phoneAlt: t('MilliyMock on a phone', 'MilliyMock telefonda', 'MilliyMock на телефоне'),
+    links: [{ key: 'site', url: 'https://milliymock.uz/' }],
+  },
 ]
 
 export const story = [
   { year: '2022', text: t('I start learning to program.', 'Dasturlashni o‘rganishni boshladim.', 'Начинаю учиться программированию.') },
   { year: '2023', text: t('C, then Python, then C#. The first web APIs on ASP.NET Core.', 'C, keyin Python, keyin C#. ASP.NET Core’da birinchi veb-API’lar.', 'C, потом Python, потом C#. Первые веб-API на ASP.NET Core.') },
   { year: '2024', text: t('.NET in depth: APIs, databases, Linux.', '.NET’ni chuqurroq: API, ma’lumotlar bazasi, Linux.', '.NET глубже: API, базы данных, Linux.') },
-  { year: '2026', text: t('Tamal Soft. With the team I work on Karvon, Xatla, Aytpos and Deskpilot.', 'Tamal Soft. Jamoa bilan Karvon, Xatla, Aytpos va Deskpilot ustida ishlayman.', 'Tamal Soft. Вместе с командой работаю над Karvon, Xatla, Aytpos и Deskpilot.') },
+  { year: '2026', text: t('Tamal Soft. With the team I work on Karvon, Xatla, Aytpos and Deskpilot. With another team, on MilliyMock.', 'Tamal Soft. Jamoa bilan Karvon, Xatla, Aytpos va Deskpilot ustida ishlayman. Boshqa jamoa bilan MilliyMock ustida.', 'Tamal Soft. Вместе с командой работаю над Karvon, Xatla, Aytpos и Deskpilot. С другой командой — над MilliyMock.') },
 ]
 
 /* ---------- pages for each kind of work ---------- */
@@ -394,12 +408,13 @@ export const cv = {
   ),
   projects: t('Projects I contribute to', 'Hissa qo‘shayotgan loyihalarim', 'Проекты, в которых участвую'),
   company: t('With the Tamal Soft team, Tashkent · 2026', 'Tamal Soft jamoasi bilan, Toshkent · 2026', 'В команде Tamal Soft, Ташкент · 2026'),
+  otherTeam: t('With the MilliyMock team · 2026', 'MilliyMock jamoasi bilan · 2026', 'В команде MilliyMock · 2026'),
   skills: t('Skills', 'Ko‘nikmalar', 'Навыки'),
   contacts: t('Contacts', 'Aloqa', 'Контакты'),
   groups: [
     [t('Backend', 'Backend', 'Бэкенд'), 'C#, .NET, ASP.NET Core, EF Core, PostgreSQL, Python'],
     [t('1C', '1C', '1С'), t('Extensions, HTTP services, reports, exchange in JSON and XML', 'Kengaytmalar, HTTP-servislar, hisobotlar, JSON va XML almashinuvi', 'Расширения, HTTP-сервисы, отчёты, обмен JSON и XML')],
-    [t('Web', 'Veb', 'Веб'), 'TypeScript, React, Vite, Tailwind CSS, PWA'],
+    [t('Web', 'Veb', 'Веб'), 'TypeScript, React, Vue, Vite, Tailwind CSS, PWA'],
     ['Telegram', t('Bots, Mini Apps', 'Botlar, Mini App', 'Боты, Mini Apps')],
     [t('Servers', 'Serverlar', 'Серверы'), 'Linux, Docker, nginx, GitHub Actions'],
   ],
