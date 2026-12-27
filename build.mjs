@@ -190,7 +190,7 @@ ${skillCards(skills, lang, to)}
 </section>
 
 <section class="wrap" id="about"><div class="me">
-<div class="photo"><picture><source srcset="${to('img/iskandar-qodirov.webp')}" type="image/webp"><img src="${to('img/iskandar-qodirov.jpg')}" width="1000" height="1000" alt="${esc(NAME[lang])}" loading="lazy"></picture></div>
+<div class="photo"><picture><source srcset="${to('img/iskandar-qodirov.webp')}?${stamp}" type="image/webp"><img src="${to('img/iskandar-qodirov.jpg')}?${stamp}" width="1000" height="1000" alt="${esc(NAME[lang])}" loading="lazy"></picture></div>
 <div class="past"><h2>${home.aboutTitle[lang]}</h2><p>${home.aboutText[lang]}</p>
 <ol class="years">${story.map((s) => `<li><span class="mono">${s.year}</span><p>${s.text[lang]}</p></li>`).join('')}</ol>
 ${button(to(pageOf('cv').path(lang)), ui.cv[lang], 'main')}</div>
@@ -210,7 +210,7 @@ ${contact(lang)}`
 }
 
 const cvBody = (lang) => (to) => `<div class="text"><div class="bar-cv">${button(to(`cv/iskandar-qodirov-${lang}.pdf`), cv.download[lang], 'main', 'download')}</div>
-<article class="cv"><header><div><h1>${esc(NAME[lang])}</h1><p>${ui.role[lang]}</p><ul class="reach" aria-label="${cv.contacts[lang]}">${[['', `${SITE}/${root(lang)}`], ...reach.slice(0, 3)].map(([name, u]) => `<li><a href="${u}">${brands[name] ?? globe}<span>${u.replace(/^https:\/\/(www\.)?/, '').replace(/\/$/, '')}</span></a></li>`).join('')}</ul></div><img src="${to('img/iskandar-qodirov.jpg')}" width="1000" height="1000" alt="${esc(NAME[lang])}"></header>
+<article class="cv"><header><div><h1>${esc(NAME[lang])}</h1><p>${ui.role[lang]}</p><ul class="reach" aria-label="${cv.contacts[lang]}">${[['', `${SITE}/${root(lang)}`], ...reach.slice(0, 3)].map(([name, u]) => `<li><a href="${u}">${brands[name] ?? globe}<span>${u.replace(/^https:\/\/(www\.)?/, '').replace(/\/$/, '')}</span></a></li>`).join('')}</ul></div><img src="${to('img/iskandar-qodirov.jpg')}?${stamp}" width="1000" height="1000" alt="${esc(NAME[lang])}"></header>
 <p class="summary">${cv.summary[lang]}</p>
 <h2>${cv.projects[lang]}</h2><p class="quiet where">${cv.company[lang]}</p>
 <ol class="job">${work.map((p) => `<li><h3>${p.name}</h3><div><p>${p.text[lang]}</p><p class="mono">${p.stack.join(' · ')}</p></div></li>`).join('')}</ol>
@@ -238,10 +238,10 @@ await sharp(Buffer.from(favicon.replace('rx="7"', 'rx="0"')), { density: 900 }).
 
 const sizes = {}
 for (const f of await readdir(join(out, 'img'))) if (f.endsWith('.webp')) { const m = await sharp(join(out, 'img', f)).metadata(); sizes[f.slice(0, -5)] = [m.width, m.height] }
-const files = ['style.css', 'js/site.js', 'js/city.js', 'js/street.js', 'js/pixel.js', 'js/desk.js']
-const stamp = createHash('sha1').update((await Promise.all(files.map((f) => readFile(join(out, f))))).join('')).digest('hex').slice(0, 8)
+const files = ['img/iskandar-qodirov.webp', 'style.css', 'js/site.js', 'js/city.js', 'js/street.js', 'js/pixel.js', 'js/desk.js']
+const stamp = createHash('sha1').update((await Promise.all(files.map((f) => readFile(join(out, f), 'latin1')))).join('')).digest('hex').slice(0, 8)
 // the pictures' scripts carry the stamp too, or a browser could mix an old one with a new one
-for (const f of files.slice(1)) await writeFile(join(out, f), (await readFile(join(out, f), 'utf8')).replace(/'\.\/(\w+)\.js'/g, `'./$1.js?${stamp}'`))
+for (const f of files.filter((f) => f.startsWith('js/'))) await writeFile(join(out, f), (await readFile(join(out, f), 'utf8')).replace(/'\.\/(\w+)\.js'/g, `'./$1.js?${stamp}'`))
 
 for (const lang of LANGS) for (const page of pages) {
   const body = page.key === 'home' ? homePage(lang, sizes) : page.key === 'cv' ? cvBody(lang) : skillBody(page.skill, lang, sizes)
