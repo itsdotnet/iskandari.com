@@ -471,9 +471,9 @@ export const cv = {
       about: t('Chain of pharmacies, Tashkent', 'Dorixonalar tarmog‘i, Toshkent', 'Сеть аптек, Ташкент'),
       did: [
         [null, t(
-          'Handle invoices, Asl Belgisi marking and IKPU codes in 1C, and trace the differences between invoice and shelf.',
+          'Handle invoices, Asl Belgisi marking and IKPU codes in 1C; trace differences between invoice and shelf.',
           '1C’da faktura, Asl Belgisi markirovkasi va IKPU kodlarini yuritaman, faktura va javon farqlarini aniqlayman.',
-          'Веду в 1С фактуры, маркировку Asl Belgisi и коды ИКПУ, разбираю расхождения между фактурой и полкой.',
+          'Веду в 1С фактуры, маркировку Asl Belgisi и ИКПУ, разбираю расхождения между фактурой и полкой.',
         )],
         ['Deskpilot', t(
           'Turned those checks into a program: it finds every new goods receipt within five minutes, runs seven checks and reports to Telegram with an Excel file.',

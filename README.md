@@ -15,4 +15,4 @@ npm run serve     # http://localhost:4700
 - `build.mjs`: writes the pages, the sitemap and the data for search engines
 - `pictures.mjs`: link previews and the CV as PDF
 
-Fonts: [Geist](https://github.com/vercel/geist-font), SIL Open Font License.
+Fonts: [Inter](https://github.com/rsms/inter), [Inter Tight](https://github.com/rsms/inter-tight) and [Geist Mono](https://github.com/vercel/geist-font), SIL Open Font License.

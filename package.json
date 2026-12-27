@@ -7,8 +7,9 @@
     "serve": "node serve.mjs"
   },
   "devDependencies": {
-    "@fontsource-variable/geist": "^6.0.1",
     "@fontsource-variable/geist-mono": "^6.0.1",
+    "@fontsource-variable/inter": "^6.0.1",
+    "@fontsource-variable/inter-tight": "^6.0.1",
     "pdf-lib": "^1.17.1",
     "playwright-core": "^1.66.1",
     "sharp": "^0.35.6"

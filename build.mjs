@@ -109,7 +109,7 @@ ${LANGS.map((l) => `<link rel="alternate" hreflang="${l}" href="${url(l)}">`).jo
 <link rel="icon" href="${to('favicon.svg')}" type="image/svg+xml">
 <link rel="icon" href="${to('favicon-48.png')}" sizes="48x48" type="image/png">
 <link rel="apple-touch-icon" href="${to('apple-touch-icon.png')}">
-<link rel="preload" href="${to(`fonts/geist-${lang === 'ru' ? 'cyrillic' : 'latin'}.woff2`)}" as="font" type="font/woff2" crossorigin>
+${['inter', 'inter-tight'].map((family) => `<link rel="preload" href="${to(`fonts/${family}-${lang === 'ru' ? 'cyrillic' : 'latin'}.woff2`)}" as="font" type="font/woff2" crossorigin>`).join('\n')}
 <link rel="stylesheet" href="${to('style.css')}?${stamp}">
 <script type="module" src="${to('js/site.js')}?${stamp}"></script>
 <script defer src="${to('hisob.js')}" data-site="iskandari.com"></script>
@@ -238,10 +238,10 @@ await rm(out, { recursive: true, force: true })
 await mkdir(out, { recursive: true })
 await cp(join(here, 'src'), out, { recursive: true, filter: (f) => !/(try|card)\.html$/.test(f) })
 await mkdir(join(out, 'fonts'), { recursive: true })
-for (const [family, part] of [['geist', 'latin'], ['geist', 'cyrillic'], ['geist', 'cyrillic-ext'], ['geist-mono', 'latin'], ['geist-mono', 'cyrillic']]) {
+for (const [family, part] of [['inter', 'latin'], ['inter', 'cyrillic'], ['inter', 'cyrillic-ext'], ['inter-tight', 'latin'], ['inter-tight', 'cyrillic'], ['inter-tight', 'cyrillic-ext'], ['geist-mono', 'latin'], ['geist-mono', 'cyrillic']]) {
   await cp(join(here, `node_modules/@fontsource-variable/${family}/files/${family}-${part}-wght-normal.woff2`), join(out, `fonts/${family}-${part}.woff2`))
 }
-await cp(join(here, 'node_modules/@fontsource-variable/geist/LICENSE'), join(out, 'fonts/LICENSE.txt'))
+for (const family of ['inter', 'inter-tight', 'geist-mono']) await cp(join(here, `node_modules/@fontsource-variable/${family}/LICENSE`), join(out, `fonts/LICENSE-${family}.txt`))
 await write('favicon.svg', favicon)
 await sharp(Buffer.from(favicon), { density: 600 }).resize(48).png().toFile(join(out, 'favicon-48.png'))
 await sharp(Buffer.from(favicon.replace('rx="7"', 'rx="0"')), { density: 900 }).resize(180).png().toFile(join(out, 'apple-touch-icon.png'))

@@ -1,10 +1,12 @@
 <!-- The business card, drawn by pictures.mjs: for the link to the CV in chats and for github.com/itsdotnet. Not a page of the site. -->
 <!doctype html><meta charset="utf-8">
 <style>
-@font-face { font-family: Geist; src: url(/fonts/geist-latin.woff2); font-weight: 100 900; unicode-range: U+20-7E, U+A0-FF, U+2BB-2BC, U+2000-206F }
-@font-face { font-family: Geist; src: url(/fonts/geist-cyrillic.woff2); font-weight: 100 900; unicode-range: U+400-45F }
+@font-face { font-family: Inter; src: url(/fonts/inter-latin.woff2); font-weight: 100 900; unicode-range: U+20-7E, U+A0-FF, U+2BB-2BC, U+2000-206F }
+@font-face { font-family: Inter; src: url(/fonts/inter-cyrillic.woff2); font-weight: 100 900; unicode-range: U+400-45F }
+@font-face { font-family: 'Inter Tight'; src: url(/fonts/inter-tight-latin.woff2); font-weight: 100 900; unicode-range: U+20-7E, U+A0-FF, U+2BB-2BC, U+2000-206F }
+@font-face { font-family: 'Inter Tight'; src: url(/fonts/inter-tight-cyrillic.woff2); font-weight: 100 900; unicode-range: U+400-45F }
 * { box-sizing: border-box; margin: 0 }
-body { width: 1000px; height: 600px; background: transparent; font: 400 19px/28px Geist; color: #1a1a17; -webkit-font-smoothing: antialiased }
+body { width: 1000px; height: 600px; background: transparent; font: 400 19px/28px Inter; color: #1a1a17; -webkit-font-smoothing: antialiased }
 .card {
   position: absolute; left: 80px; top: 48px; width: 840px; height: 480px; border-radius: 3px; padding: 44px 48px; overflow: hidden;
   background: linear-gradient(172deg, #fbf9f2, #f3f0e5 62%, #ece8da);
@@ -12,20 +14,20 @@ body { width: 1000px; height: 600px; background: transparent; font: 400 19px/28p
 .edge { position: absolute; left: 80px; top: 48px; width: 840px; height: 480px; border-radius: 3px;
   box-shadow: 0 1px 0 #d8d2bf, 0 2px 0 #d3ccb8, 0 3px 0 #cec7b2, 0 4px 0 #c9c1ab, 0 5px 0 #c2baa3, 0 6px 2px rgb(30 24 8 / .35), 0 18px 24px -8px rgb(30 24 8 / .30), 0 40px 48px -24px rgb(30 24 8 / .34) }
 .grain { position: absolute; inset: 0; opacity: .5; mix-blend-mode: multiply }
-.mark { position: absolute; right: 48px; bottom: 40.5px; width: 97.5px; height: 88px }
+.mark { position: absolute; right: 48px; bottom: 40.5px; width: 98.2px; height: 88px }
 .row { position: absolute; left: 48px; right: 48px; display: flex; justify-content: space-between }
 .top { top: 42px } .low { bottom: 40px }
-h1 { position: absolute; left: 45px; top: 176px; font-weight: 620; font-size: 72px; line-height: 72px; letter-spacing: -.048em; color: #14140f; text-shadow: 0 1px 0 #fff, 0 -.6px 0 rgb(0 0 0 / .5) }
+h1 { position: absolute; left: 45px; top: 176px; font-weight: 620; font-size: 72px; line-height: 72px; font-family: 'Inter Tight'; letter-spacing: -.026em; color: #14140f; text-shadow: 0 1px 0 #fff, 0 -.6px 0 rgb(0 0 0 / .5) }
 p.role { position: absolute; left: 48px; top: 262px; font-size: 25px; line-height: 32px; letter-spacing: -.01em; color: #4b4a40 }
 .row { color: #33322b; letter-spacing: .002em }
 </style>
 <div class="edge"></div>
-<div class="card"><svg class="mark" viewBox="47.5 66.9 196.8 177.6" overflow="visible"><defs><filter id="press" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB">
+<div class="card"><svg class="mark" viewBox="40.8 65.9 200.2 179.4" overflow="visible"><defs><filter id="press" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB">
 <feFlood flood-color="#8a7a48" flood-opacity=".1"/><feComposite in2="SourceAlpha" operator="in" result="tint"/>
 <feOffset in="SourceAlpha" dy="2.4"/><feGaussianBlur stdDeviation="1.6" result="moved"/><feFlood flood-color="#4d4018" flood-opacity=".5"/><feComposite in2="SourceAlpha" operator="in"/><feComposite in2="moved" operator="out" result="shade"/>
 <feOffset in="SourceAlpha" dy="1.8" result="under"/><feFlood flood-color="#fffef8"/><feComposite in2="under" operator="in"/><feComposite in2="SourceAlpha" operator="out" result="light"/>
 <feMerge><feMergeNode in="light"/><feMergeNode in="tint"/><feMergeNode in="shade"/></feMerge></filter></defs>
-<path filter="url(#press)" d="M47.46 70.5H78.69V230.25H47.46ZM209.09 244.48 196.57 228.68C193.12 230.25 188.95 231.5 184.08 232.44 179.21 233.38 173.89 233.85 168.14 233.85 152.48 233.85 138.96 230.26 127.59 223.09 116.22 215.92 107.45 206.05 101.28 193.49 95.11 180.92 92.03 166.63 92.03 150.6 92.03 134.78 94.95 120.58 100.79 107.98 106.63 95.38 115.24 85.38 126.61 77.99 137.99 70.6 151.83 66.9 168.14 66.9 184.6 66.9 198.51 70.6 209.85 77.99 221.19 85.38 229.76 95.38 235.56 107.98 241.36 120.58 244.26 134.78 244.26 150.6 244.26 165.37 241.73 178.5 236.66 189.97 231.59 201.44 224.35 210.92 214.96 218.42L235.84 244.48H209.09ZM168.14 207.07C170.43 207.07 172.49 206.93 174.32 206.67 176.15 206.4 177.83 205.96 179.35 205.35L157.03 177.73H183.78L196.56 194.61C201.61 190.06 205.45 184.17 208.08 176.96 210.71 169.74 212.03 160.96 212.03 150.6 212.03 140.41 210.47 131.01 207.37 122.42 204.26 113.82 199.48 106.88 193.01 101.6 186.55 96.32 178.26 93.68 168.14 93.68 158.02 93.68 149.74 96.32 143.27 101.6 136.81 106.88 132.03 113.82 128.92 122.42 125.82 131.01 124.26 140.41 124.26 150.6 124.26 160.64 125.84 169.96 128.98 178.56 132.12 187.16 136.94 194.06 143.44 199.26 149.94 204.47 158.17 207.07 168.14 207.07Z"/></svg>
+<path filter="url(#press)" d="M40.81 68.05H74.37V231.75H40.81ZM153.1 175.26H181.99L197.03 194.54 210.87 210.75 238.24 245.29H206.64L187.86 222.07 178.57 208.78 153.1 175.26ZM164.69 233.95C150.24 233.95 137.24 230.64 125.69 224.04 114.14 217.43 105.02 207.87 98.33 195.35 91.63 182.83 88.29 167.72 88.29 150.01 88.29 132.19 91.63 117.01 98.33 104.45 105.02 91.89 114.14 82.32 125.69 75.74 137.24 69.15 150.24 65.86 164.69 65.86 179.17 65.86 192.16 69.15 203.65 75.74 215.15 82.32 224.25 91.89 230.94 104.45 237.64 117.01 240.99 132.19 240.99 150.01 240.99 167.76 237.64 182.89 230.94 195.41 224.25 207.93 215.15 217.48 203.65 224.07 192.16 230.65 179.17 233.95 164.69 233.95ZM164.69 204.17C173.18 204.17 180.6 202.09 186.93 197.94 193.27 193.78 198.2 187.67 201.71 179.61 205.23 171.55 206.99 161.69 206.99 150.01 206.99 138.26 205.23 128.34 201.71 120.25 198.2 112.15 193.27 106.02 186.93 101.87 180.6 97.71 173.18 95.63 164.69 95.63 156.24 95.63 148.83 97.71 142.48 101.87 136.12 106.02 131.17 112.15 127.62 120.25 124.07 128.34 122.29 138.26 122.29 150.01 122.29 161.69 124.07 171.55 127.62 179.61 131.17 187.67 136.12 193.78 142.48 197.94 148.83 202.09 156.24 204.17 164.69 204.17Z"/></svg>
 <svg class="grain" width="840" height="480"><filter id="n"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="3" seed="4"/><feColorMatrix values="0 0 0 0 .55  0 0 0 0 .5  0 0 0 0 .36  0 0 0 .22 -.02"/></filter><rect width="840" height="480" filter="url(#n)"/></svg>
 <div class="row top"><span>iskandari.com</span><span>{city}</span></div>
 <h1>{name}</h1><p class="role">{role}</p>
