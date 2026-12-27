@@ -495,7 +495,7 @@ export const cv = {
   groups: [
     [t('Backend', 'Backend', 'Backend'), 'C#, .NET, ASP.NET Core, EF Core, Python, PostgreSQL, SQL Server, MySQL'],
     [t('1C', '1C', '1С'), t('1C:Enterprise (ERP): extensions, HTTP services, reports, exchange in JSON and XML', 'Kengaytmalar, HTTP-servislar, hisobotlar, JSON va XML orqali integratsiya', 'Расширения, HTTP-сервисы, отчёты, интеграция через JSON и XML')],
-    [t('Web', 'Web', 'Веб'), t('TypeScript, React, Vue, Vite, Tailwind CSS, PWA, Telegram bots and Mini Apps', 'TypeScript, React, Vue, Vite, Tailwind CSS, PWA, Telegram botlar va Mini App', 'TypeScript, React, Vue, Vite, Tailwind CSS, PWA, Telegram-боты и Mini Apps')],
+    [t('Web', 'Web', 'Web'), t('TypeScript, React, Vue, Vite, Tailwind CSS, PWA, Telegram bots and Mini Apps', 'TypeScript, React, Vue, Vite, Tailwind CSS, PWA, Telegram botlar va Mini App', 'TypeScript, React, Vue, Vite, Tailwind CSS, PWA, Telegram-боты и Mini Apps')],
     [t('Servers', 'Serverlar', 'Серверы'), 'Linux, Docker, nginx, GitHub Actions'],
   ],
   studies: t('Education', 'Ta’lim', 'Образование'),
