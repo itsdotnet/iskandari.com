@@ -193,8 +193,8 @@ a:hover > .arrow { transform: translateX(4px); color: var(--accent) }
 .years li { display: grid; grid-template-columns: 72px 1fr; gap: 16px; align-items: baseline }
 .years .mono { font-size: 1rem; font-weight: 560; color: var(--accent) }
 .years p { max-width: 36em }
-.years a, .prose a, .cv a, .foot a { text-underline-offset: 3px; text-decoration-thickness: 1px; text-decoration-color: var(--ink-2) }
-.years a:hover, .prose a:hover, .cv a:hover { color: var(--accent); text-decoration-color: currentColor }
+.prose a, .cv a, .foot a { text-underline-offset: 3px; text-decoration-thickness: 1px; text-decoration-color: var(--ink-2) }
+.prose a:hover, .cv a:hover { color: var(--accent); text-decoration-color: currentColor }
 
 /* ---------- the window at the end ---------- */
 
@@ -280,6 +280,7 @@ a:hover > .arrow { transform: translateX(4px); color: var(--accent) }
   .dock a.main { background: var(--button); color: var(--button-ink) }
   .city { height: clamp(600px, calc(100svh - 80px), 740px); border-radius: var(--r-m) }
   .city-text { right: 24px; top: 24px }
+  .city .go .button { padding: 8px 16px }
   .city h1 { font-size: clamp(1.9rem, 10.1vw, 3.5rem) }
   .bar { flex-wrap: wrap; padding: 0 8px 8px }
   .told { flex: 1 0 100%; height: 56px }

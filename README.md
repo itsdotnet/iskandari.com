@@ -1,8 +1,8 @@
 # iskandari.com
 
-My own page: who I am, what I've built, how to reach me. English, Uzbek and Russian.
+My own page: who I am, what I work on with the Tamal Soft team, how to reach me. English, Uzbek and Russian.
 
-The street on the first screen is drawn by code on a canvas: no picture files, no libraries. The sky follows the real time in Tashkent, the trees follow the month, and every house stands for one of my projects.
+The street on the first screen is drawn by code on a canvas: no picture files, no libraries. The sky follows the real time in Tashkent, the trees follow the month, and every house stands for one of our projects.
 
 ```
 npm install

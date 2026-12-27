@@ -157,8 +157,6 @@ ${outButton(LINKS.write, ui.write[lang], '', lang, 'telegram')}
 
 const skillCards = (list, lang, to) => `<div class="can">${list.map((s) => `<a href="${to(pageOf(s.key).path(lang))}">${icons[s.icon]}<span><h3>${s.short[lang]}</h3><p>${s.card[lang]}</p></span>${arrow}</a>`).join('')}</div>`.replace(/<span><h3>/g, '<div><h3>').replace(/<\/p><\/span>/g, '</p></div>')
 
-const linked = (text, links = {}) => esc(text).replace(/\[([^\]]+)\]\((\w+)\)/g, (_, name, key) => `<a href="${links[key]}" target="_blank" rel="noopener">${name}</a>`)
-
 /* ---------- the pages ---------- */
 
 const homePage = (lang, sizes) => (to) => {
@@ -192,7 +190,7 @@ ${skillCards(skills, lang, to)}
 <section class="wrap" id="about"><div class="me">
 <div class="photo"><picture><source srcset="${to('img/iskandar-qodirov.webp')}" type="image/webp"><img src="${to('img/iskandar-qodirov.jpg')}" width="460" height="460" alt="${esc(NAME[lang])}" loading="lazy"></picture></div>
 <div class="past"><h2>${home.aboutTitle[lang]}</h2><p>${home.aboutText[lang]}</p>
-<ol class="years">${story.map((s) => `<li><span class="mono">${s.year}</span><p>${linked(s.text[lang], s.links)}</p></li>`).join('')}</ol>
+<ol class="years">${story.map((s) => `<li><span class="mono">${s.year}</span><p>${s.text[lang]}</p></li>`).join('')}</ol>
 ${button(to(pageOf('cv').path(lang)), ui.cv[lang], 'main')}</div>
 </div></section>
 
@@ -215,7 +213,6 @@ const cvBody = (lang) => (to) => `<div class="text"><div class="bar-cv">${button
 <h2>${cv.projects[lang]}</h2><p class="quiet where">${cv.company[lang]}</p>
 <ol class="job">${work.map((p) => `<li><h3>${p.name}</h3><div><p>${p.text[lang]}</p><p class="mono">${p.stack.join(' · ')}</p></div></li>`).join('')}</ol>
 <h2>${cv.skills[lang]}</h2><dl>${cv.groups.map(([name, list]) => `<dt>${words(name, lang)}</dt><dd>${words(list, lang)}</dd>`).join('')}</dl>
-<h2>${cv.earlier[lang]}</h2><ol class="job">${cv.old.map(([name, year, text]) => `<li><h3><a href="${LINKS.github}/${name}" target="_blank" rel="noopener">${name}</a></h3><p>${text[lang]}, ${year}</p></li>`).join('')}</ol>
 </article></div>`
 
 /* ---------- everything together ---------- */

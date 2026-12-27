@@ -29,7 +29,7 @@ export const ui = {
   menu: t('Main menu', 'Asosiy menyu', 'Главное меню'),
   language: t('Language', 'Til', 'Язык'),
   theme: t('Light or dark', 'Yorug‘ yoki qorong‘i', 'Светлая или тёмная тема'),
-  seeWork: t('See the work', 'Ishlarimni ko‘rish', 'Посмотреть работы'),
+  seeWork: t('See projects', 'Loyihalar', 'Проекты'),
   now: t('now', 'hozir', 'сейчас'),
   hour: t('Time of day in Tashkent', 'Toshkentdagi vaqt', 'Время в Ташкенте'),
   pause: t('Stop the movement', 'Harakatni to‘xtatish', 'Остановить движение'),
@@ -58,38 +58,38 @@ export const stages = {
 
 export const home = {
   title: t(
-    'Iskandar Qodirov: software developer in Tashkent (1C, .NET, Telegram bots, web)',
+    'Iskandar Qodirov: software developer in Tashkent (1C, .NET, Telegram, web)',
     'Iskandar Qodirov: Toshkentdagi dasturchi (1C, .NET, Telegram botlar, veb)',
     'Искандар Кодиров: программист в Ташкенте (1С, .NET, Telegram-боты, веб)',
   ),
   description: t(
-    'Iskandar Qodirov (Kodirov), developer from Tashkent. Builds software for shops, warehouses and delivery: 1C, .NET backends, Telegram bots, web apps. Work, CV, contacts.',
-    'Iskandar Qodirov, Toshkentdagi dasturchi. Do‘kon, ombor va yetkazib berish uchun dasturlar: 1C, .NET, Telegram botlar, veb-ilovalar. Ishlari, rezyumesi va aloqa.',
-    'Искандар Кодиров, разработчик из Ташкента. Программы для магазинов, складов и доставки: 1С, .NET, Telegram-боты, веб-приложения. Работы, резюме, контакты.',
+    'Iskandar Qodirov (Kodirov), developer at Tamal Soft in Tashkent. Software for shops, warehouses and delivery: 1C, .NET, Telegram, web apps. Projects, CV, contacts.',
+    'Iskandar Qodirov, Toshkentdagi Tamal Soft jamoasi dasturchisi. Do‘kon, ombor va yetkazib berish uchun dasturlar: 1C, .NET, Telegram, veb. Loyihalar, rezyume, aloqa.',
+    'Искандар Кодиров, разработчик в команде Tamal Soft, Ташкент. Программы для магазинов, складов и доставки: 1С, .NET, Telegram, веб. Проекты, резюме, контакты.',
   ),
   lead: t(
-    'I build software for shops, warehouses and delivery teams, from the server to the phone in someone’s hand.',
-    'Do‘kon, ombor va yetkazib berish uchun dasturlar yarataman: serverdan tortib xodimning qo‘lidagi telefongacha.',
-    'Делаю программы для магазинов, складов и доставки: от сервера до телефона в руках сотрудника.',
+    'I’m a developer on the Tamal Soft team. We make software for shops, warehouses and delivery.',
+    'Tamal Soft jamoasida dasturchiman. Do‘kon, ombor va yetkazib berish uchun dasturlar qilamiz.',
+    'Я разработчик в команде Tamal Soft. Мы делаем программы для магазинов, складов и доставки.',
   ),
-  workTitle: t('Programs I’ve built', 'Men yaratgan dasturlar', 'Программы, которые я сделал'),
+  workTitle: t('Projects I’ve contributed to', 'Men hissa qo‘shgan loyihalar', 'Проекты, в которых я участвую'),
   workText: t(
-    'Four of them are on the street above. Most of my work ships as Tamal Soft, our software company in Tashkent.',
-    'To‘rttasi yuqoridagi ko‘chada turibdi. Ishlarimning ko‘pi Tamal Soft nomidan chiqadi: bu bizning Toshkentdagi kompaniyamiz.',
-    'Четыре из них стоят на улице выше. Большая часть работ выходит под именем Tamal Soft, нашей компании в Ташкенте.',
+    'Made together with the team at Tamal Soft, a software company in Tashkent. Four of them are on the street above.',
+    'Toshkentdagi Tamal Soft jamoasi bilan birga qilingan. To‘rttasi yuqoridagi ko‘chada turibdi.',
+    'Сделаны вместе с командой Tamal Soft, компании-разработчика из Ташкента. Четыре из них стоят на улице выше.',
   ),
-  skillsTitle: t('What I can build for you', 'Siz uchun nima qila olaman', 'Что могу сделать для вас'),
+  skillsTitle: t('What I can help with', 'Nimada yordam bera olaman', 'С чем могу помочь'),
   aboutTitle: t('How I got here', 'Shu yergacha bo‘lgan yo‘l', 'Как я к этому пришёл'),
   aboutText: t(
-    'I write software that takes over the dull part of the day: counting, checking, typing the same number twice.',
-    'Kunning zerikarli qismini dasturga topshiraman: sanash, tekshirish, bitta sonni ikki marta yozish.',
-    'Пишу программы, которые забирают скучную часть дня: считать, проверять, вбивать одно число дважды.',
+    'I work on software that takes over the dull part of the day: counting, checking, typing the same number twice.',
+    'Kunning zerikarli qismini o‘ziga oladigan dasturlar ustida ishlayman: sanash, tekshirish, bitta sonni ikki marta yozish.',
+    'Работаю над программами, которые забирают скучную часть дня: считать, проверять, вбивать одно число дважды.',
   ),
   contactTitle: t('What should run by itself in your business?', 'Biznesingizda nima o‘zi ishlab turishi kerak?', 'Что в вашем деле должно работать само?'),
   contactText: t(
-    'Two sentences are enough. I’ll answer with how I would build it.',
-    'Ikki og‘iz yozsangiz yetadi. Uni qanday qilgan bo‘lardim, javobida aytaman.',
-    'Хватит двух предложений. В ответ расскажу, как бы я это сделал.',
+    'Two sentences are enough. I’ll answer with how it could be done.',
+    'Ikki og‘iz yozsangiz yetadi. Uni qanday qilish mumkinligini javobida aytaman.',
+    'Хватит двух предложений. В ответ расскажу, как это можно сделать.',
   ),
 }
 
@@ -162,36 +162,11 @@ export const work = [
   },
 ]
 
-const repo = (name) => `https://github.com/itsdotnet/${name}`
-
 export const story = [
-  { year: '2022', text: t('I open a GitHub account and start learning.', 'GitHub’da hisob ochdim va o‘rganishni boshladim.', 'Завожу GitHub и начинаю учиться.') },
-  {
-    year: '2023',
-    text: t(
-      'C, then Python, then C#. A diary, an online exam site and [my first cash register for a shop](cash).',
-      'C, keyin Python, keyin C#. Kundalik, onlayn imtihon sayti va [do‘kon uchun birinchi kassam](cash).',
-      'C, потом Python, потом C#. Дневник, сайт для онлайн-экзаменов и [моя первая касса для магазина](cash).',
-    ),
-    links: { cash: repo('XamjihatSavdoLyuks') },
-  },
-  {
-    year: '2024',
-    text: t(
-      'APIs on .NET: for [a clinic](clinic), [a gym](gym), [car rental](car). And [a script](script) that sets up a fresh Linux machine.',
-      '.NET’da API’lar: [klinika](clinic), [sport zali](gym), [avtoijara](car) uchun. Yana yangi Linux’ni sozlaydigan [skript](script).',
-      'API на .NET: для [клиники](clinic), [спортзала](gym), [проката машин](car). И [скрипт](script), который настраивает свежий Linux.',
-    ),
-    links: { clinic: repo('Med-WebApi'), gym: repo('gym-api'), car: repo('rentcar-api'), script: repo('iscript') },
-  },
-  {
-    year: '2026',
-    text: t(
-      'Tamal Soft, Karvon, Xatla, Deskpilot. And the cash register is back as Aytpos: it listens to the seller and works without internet.',
-      'Tamal Soft, Karvon, Xatla, Deskpilot. O‘sha kassa esa Aytpos bo‘lib qaytdi: sotuvchini eshitadi va internetsiz ham ishlaydi.',
-      'Tamal Soft, Karvon, Xatla, Deskpilot. А та касса вернулась как Aytpos: слушает продавца и работает без интернета.',
-    ),
-  },
+  { year: '2022', text: t('I start learning to program.', 'Dasturlashni o‘rganishni boshladim.', 'Начинаю учиться программированию.') },
+  { year: '2023', text: t('C, then Python, then C#. The first web APIs on ASP.NET Core.', 'C, keyin Python, keyin C#. ASP.NET Core’da birinchi veb-API’lar.', 'C, потом Python, потом C#. Первые веб-API на ASP.NET Core.') },
+  { year: '2024', text: t('.NET in depth: APIs, databases, Linux.', '.NET’ni chuqurroq: API, ma’lumotlar bazasi, Linux.', '.NET глубже: API, базы данных, Linux.') },
+  { year: '2026', text: t('Tamal Soft. With the team I work on Karvon, Xatla, Aytpos and Deskpilot.', 'Tamal Soft. Jamoa bilan Karvon, Xatla, Aytpos va Deskpilot ustida ishlayman.', 'Tamal Soft. Вместе с командой работаю над Karvon, Xatla, Aytpos и Deskpilot.') },
 ]
 
 /* ---------- pages for each kind of work ---------- */
@@ -322,15 +297,15 @@ export const skills = [
     story: t(
       [
         'Karvon’s API runs on .NET 10 and PostgreSQL. It takes invoices from 1C, asks a route planner for the best order of stops on real roads, sends trips to drivers and returns the results to 1C.',
-        '364 tests go through the API before a change leaves my computer. Personal data is stored encrypted.',
+        '364 tests go through the API before a change goes out. Personal data is stored encrypted.',
       ],
       [
         'Karvon’ning API’si .NET 10 va PostgreSQL’da ishlaydi. 1C’dan fakturalarni oladi, haqiqiy yo‘llar bo‘yicha eng qulay tartibni hisoblatadi, reyslarni haydovchilarga yuboradi va natijani 1C’ga qaytaradi.',
-        'O‘zgarish kompyuterimdan chiqishidan oldin API 364 ta testdan o‘tadi. Shaxsiy ma’lumotlar shifrlab saqlanadi.',
+        'Har bir o‘zgarishdan oldin API 364 ta testdan o‘tadi. Shaxsiy ma’lumotlar shifrlab saqlanadi.',
       ],
       [
         'API Karvon работает на .NET 10 и PostgreSQL. Берёт фактуры из 1С, рассчитывает лучший порядок точек по реальным дорогам, отправляет рейсы водителям и возвращает результат в 1С.',
-        'Прежде чем изменение покинет мой компьютер, API проходит 364 теста. Персональные данные хранятся зашифрованными.',
+        'Перед каждым изменением API проходит 364 теста. Персональные данные хранятся зашифрованными.',
       ],
     ),
     questions: [
@@ -371,15 +346,15 @@ export const skills = [
     story: t(
       [
         'Aytpos is a cash register in the browser. The seller speaks, types or scans, and the receipt fills itself. When the internet goes, the till keeps the sales on the computer and sends them later.',
-        'This site is my work too, down to the last pixel of the street on the first page. The sky there follows the real sun over Tashkent.',
+        'The street on this site’s first page is drawn by code in the browser too. The sky there follows the real sun over Tashkent.',
       ],
       [
         'Aytpos brauzerda ishlaydigan kassa. Sotuvchi aytadi, yozadi yoki skanerlaydi, chek o‘zi to‘ladi. Internet uzilsa, kassa savdolarni kompyuterda saqlab turadi va keyin yuboradi.',
-        'Bu sayt ham mening ishim, bosh sahifadagi ko‘chaning har bir pikseligacha. U yerdagi osmon Toshkentdagi haqiqiy quyoshga qarab o‘zgaradi.',
+        'Shu saytning bosh sahifasidagi ko‘chani ham brauzerda kod chizadi. U yerdagi osmon Toshkentdagi haqiqiy quyoshga qarab o‘zgaradi.',
       ],
       [
         'Aytpos — касса в браузере. Продавец говорит, печатает или сканирует, и чек заполняется сам. Если интернет пропал, касса хранит продажи на компьютере и отправляет их позже.',
-        'Этот сайт — тоже моя работа, до последнего пикселя улицы на первой странице. Небо там следует за настоящим солнцем над Ташкентом.',
+        'Улицу на первой странице этого сайта тоже рисует код прямо в браузере. Небо там следует за настоящим солнцем над Ташкентом.',
       ],
     ),
     questions: [
@@ -397,7 +372,7 @@ export const skills = [
 
 export const skillPage = {
   does: t('What I do', 'Nima qilaman', 'Что делаю'),
-  story: t('From my own work', 'O‘z ishimdan misol', 'Пример из моих работ'),
+  story: t('From our projects', 'Loyihalarimizdan misol', 'Пример из наших проектов'),
   questions: t('People ask', 'Ko‘p so‘raladi', 'Часто спрашивают'),
   other: t('I also do', 'Yana qilaman', 'Ещё занимаюсь'),
 }
@@ -413,13 +388,12 @@ export const cv = {
   ),
   download: t('Download PDF', 'PDF yuklab olish', 'Скачать PDF'),
   summary: t(
-    'Developer of business software: delivery, warehouses, shops. I take a project from the database to the screen: API, web app, Telegram, exchange with 1C and the server it runs on.',
-    'Biznes dasturlari dasturchisi: yetkazib berish, ombor, do‘kon. Loyihani ma’lumotlar bazasidan ekrangacha o‘zim olib boraman: API, veb-ilova, Telegram, 1C bilan almashinuv va server.',
-    'Разработчик программ для бизнеса: доставка, склады, магазины. Веду проект от базы данных до экрана: API, веб-приложение, Telegram, обмен с 1С и сервер, на котором всё работает.',
+    'Developer of business software: delivery, warehouses, shops. At Tamal Soft I contribute to the team’s projects: APIs, web apps, Telegram, exchange with 1C and the servers they run on.',
+    'Biznes dasturlari dasturchisi: yetkazib berish, ombor, do‘kon. Tamal Soft’da jamoa loyihalariga hissa qo‘shaman: API, veb-ilovalar, Telegram, 1C bilan almashinuv va serverlar.',
+    'Разработчик программ для бизнеса: доставка, склады, магазины. В Tamal Soft участвую в проектах команды: API, веб-приложения, Telegram, обмен с 1С и серверы, на которых всё работает.',
   ),
-  projects: t('Projects', 'Loyihalar', 'Проекты'),
-  company: t('Tamal Soft, Tashkent · 2026', 'Tamal Soft, Toshkent · 2026', 'Tamal Soft, Ташкент · 2026'),
-  earlier: t('Earlier, open on GitHub', 'Avvalgi ishlar, GitHub’da ochiq', 'Раньше, открыто на GitHub'),
+  projects: t('Projects I contribute to', 'Hissa qo‘shayotgan loyihalarim', 'Проекты, в которых участвую'),
+  company: t('With the Tamal Soft team, Tashkent · 2026', 'Tamal Soft jamoasi bilan, Toshkent · 2026', 'В команде Tamal Soft, Ташкент · 2026'),
   skills: t('Skills', 'Ko‘nikmalar', 'Навыки'),
   contacts: t('Contacts', 'Aloqa', 'Контакты'),
   groups: [
@@ -428,11 +402,5 @@ export const cv = {
     [t('Web', 'Veb', 'Веб'), 'TypeScript, React, Vite, Tailwind CSS, PWA'],
     ['Telegram', t('Bots, Mini Apps', 'Botlar, Mini App', 'Боты, Mini Apps')],
     [t('Servers', 'Serverlar', 'Серверы'), 'Linux, Docker, nginx, GitHub Actions'],
-  ],
-  old: [
-    ['rentcar-api', '2024', t('Car rental: owners list cars, people book them. ASP.NET Core, EF Core', 'Avtoijara: egalari mashina qo‘yadi, odamlar band qiladi. ASP.NET Core, EF Core', 'Прокат машин: владельцы размещают, люди бронируют. ASP.NET Core, EF Core')],
-    ['gym-api', '2024', t('Exercises, personal plans and an equipment shop. .NET 8', 'Mashqlar, shaxsiy rejalar va jihozlar do‘koni. .NET 8', 'Упражнения, личные планы и магазин инвентаря. .NET 8')],
-    ['Med-WebApi', '2023', t('Clinic: patients, bookings, reports. ASP.NET Core', 'Klinika: bemorlar, qabul, hisobotlar. ASP.NET Core', 'Клиника: пациенты, запись, отчёты. ASP.NET Core')],
-    ['XamjihatSavdoLyuks', '2023', t('A shop’s cash register with goods and profit. C#', 'Do‘kon kassasi: tovarlar va foyda. C#', 'Касса магазина: товары и прибыль. C#')],
   ],
 }
