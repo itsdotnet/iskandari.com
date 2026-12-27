@@ -33,3 +33,23 @@ if (desk) new IntersectionObserver(([entry], watcher) => {
 }, { rootMargin: '600px' }).observe(desk)
 
 document.querySelector('[data-print]')?.addEventListener('click', () => print())
+
+// the light over the CV's paper goes with the mouse and shows the watermark
+const paper = document.querySelector('.cv')
+if (paper && matchMedia('(hover: hover) and (prefers-reduced-motion: no-preference)').matches) {
+  let at = null, goal = null, frame = 0
+  const go = () => {
+    at = at.map((v, i) => v + (goal[i] - v) * 0.12)
+    paper.style.setProperty('--x', `${at[0]}px`)
+    paper.style.setProperty('--y', `${at[1]}px`)
+    frame = Math.abs(goal[0] - at[0]) + Math.abs(goal[1] - at[1]) > 0.5 ? requestAnimationFrame(go) : 0
+  }
+  paper.addEventListener('pointermove', (e) => {
+    const box = paper.getBoundingClientRect()
+    goal = [e.clientX - box.left, e.clientY - box.top]
+    if (!paper.classList.contains('lit')) at = [...goal]
+    paper.classList.add('lit')
+    if (!frame) frame = requestAnimationFrame(go)
+  }, { passive: true })
+  paper.addEventListener('pointerleave', () => paper.classList.remove('lit'))
+}

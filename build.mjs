@@ -211,21 +211,20 @@ const skillBody = (skill, lang, sizes) => (to) => {
 ${contact(lang)}`
 }
 
-const jobs = (list, lang) => `<ol class="job">${list.map((p) => `<li><h3>${p.name}</h3><div><p>${p.text[lang]}</p><p class="mono">${p.stack.join(' · ')}</p></div></li>`).join('')}</ol>`
+const when = (item, lang) => `<p class="when">${item.from}${item.to ? ` – ${item.to === 'now' ? cv.now[lang] : item.to}` : ''}</p>`
+const shown = (u) => u.replace(/^https:\/\/(www\.)?/, '').replace(/\/$/, '')
+const cvHead = (item, lang) => `<div class="post"><h3>${item.role[lang]}, <span>${item.company}</span></h3>${when(item, lang)}</div>`
 
-const past = (list, lang) => `<ol class="job past">${list.map(([when, what, more]) => `<li><p class="when">${when}</p><div><h3>${what[lang]}</h3><p>${more[lang]}</p></div></li>`).join('')}</ol>`
+const cvJob = (job, lang) => `<li>${cvHead(job, lang)}${job.about ? `<p class="about"><a href="${job.link}">${shown(job.link)}</a> ${job.about[lang]}</p>` : ''}
+<ul>${job.did.map(([name, text, stack, link]) => `<li>${name ? `<b>${link ? `<a href="${link}">${name}</a>` : words(name, lang)}.</b> ` : ''}${text[lang]}${stack ? ` <span class="with">${stack}</span>` : ''}</li>`).join('')}</ul>${job.stack ? `<p class="with">${job.stack}</p>` : ''}</li>`
 
 const cvBody = (lang) => (to) => `<div class="text"><div class="bar-cv">${button(to(`cv/iskandar-qodirov-${lang}.pdf`), cv.download[lang], 'main', 'download')}</div>
-<article class="cv"><header><div><h1>${esc(NAME[lang])}</h1><p>${ui.role[lang]}</p><ul class="reach" aria-label="${cv.contacts[lang]}">${[['', `${SITE}/${root(lang)}`], ...reach.slice(0, 3)].map(([name, u]) => `<li><a href="${u}">${brands[name] ?? globe}<span>${u.replace(/^https:\/\/(www\.)?/, '').replace(/\/$/, '')}</span></a></li>`).join('')}</ul></div><img src="${to('img/iskandar-qodirov.jpg')}?${stamp}" width="1000" height="1000" alt="${esc(NAME[lang])}"></header>
+<article class="cv"><header><div><h1>${esc(NAME[lang])}</h1><p>${cv.role[lang]}</p><p class="place">${cv.place[lang]}</p><ul class="reach" aria-label="${cv.contacts[lang]}">${[['', `${SITE}/${root(lang)}`], ...reach.slice(0, 3)].map(([name, u]) => `<li><a href="${u}">${brands[name] ?? globe}<span>${shown(u)}</span></a></li>`).join('')}</ul></div><img src="${to('img/iskandar-qodirov.jpg')}?${stamp}" width="1000" height="1000" alt="${esc(NAME[lang])}"></header>
 <p class="summary">${cv.summary[lang]}</p>
-<h2>${cv.projects[lang]}</h2>${jobs(work.filter((p) => p.own), lang)}
-<p class="quiet where other">${cv.company[lang]}</p>
-${jobs(work.filter((p) => !p.own), lang)}
-<h2>${cv.earlier[lang]}</h2>
-${past(cv.jobs, lang)}
-<h2>${cv.skills[lang]}</h2><dl>${cv.groups.map(([name, list]) => `<dt>${words(name, lang)}</dt><dd>${words(list, lang)}</dd>`).join('')}</dl>
-<h2>${cv.studies[lang]}</h2>
-${past(cv.courses, lang)}
+<section><h2>${cv.experience[lang]}</h2><ol class="jobs">${cv.jobs.map((job) => cvJob(job, lang)).join('')}</ol></section>
+<section><h2>${cv.skills[lang]}</h2><dl>${cv.groups.map(([name, list]) => `<div><dt>${words(name, lang)}</dt><dd>${words(list, lang)}</dd></div>`).join('')}</dl></section>
+<section><h2>${cv.studies[lang]}</h2><ol class="jobs short">${cv.courses.map((c) => `<li>${cvHead(c, lang)}</li>`).join('')}</ol></section>
+<section><h2>${cv.languages[lang]}</h2><p>${cv.speaks[lang]}</p></section>
 </article></div>`
 
 /* ---------- everything together ---------- */

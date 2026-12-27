@@ -1,10 +1,11 @@
 // Pictures for links in chats and the CV as PDF, made from the finished pages:
 // node build.mjs && node pictures.mjs && node build.mjs. Needs Edge or Chromium on the computer.
 import { spawn } from 'node:child_process'
-import { mkdir } from 'node:fs/promises'
+import { mkdir, writeFile } from 'node:fs/promises'
+import { PDFDocument } from 'pdf-lib'
 import { chromium } from 'playwright-core'
 import sharp from 'sharp'
-import { LANGS } from './content.mjs'
+import { LANGS, NAME, cv } from './content.mjs'
 
 const port = 4713
 const server = spawn(process.execPath, ['serve.mjs', 'docs', String(port)], { stdio: 'ignore' })
@@ -24,7 +25,10 @@ for (const lang of LANGS) {
   await sharp(await page.screenshot()).jpeg({ quality: 88, mozjpeg: true }).toFile(`src/img/og-${lang}.jpg`)
   await page.goto(`${root}cv/`)
   await page.evaluate(() => document.fonts.ready)
-  await page.pdf({ path: `src/cv/iskandar-qodirov-${lang}.pdf`, preferCSSPageSize: true, printBackground: true, tagged: true })
+  const pdf = await PDFDocument.load(await page.pdf({ preferCSSPageSize: true, printBackground: true, tagged: true }), { updateMetadata: false })
+  pdf.setTitle(cv.title[lang]); pdf.setAuthor(NAME[lang]); pdf.setSubject(cv.role[lang]); pdf.setCreator('iskandari.com')
+  pdf.setKeywords(cv.groups.flatMap(([, list]) => (typeof list === 'string' ? list : list[lang]).split(', ')))
+  await writeFile(`src/cv/iskandar-qodirov-${lang}.pdf`, await pdf.save())
   await page.close()
 }
 await browser.close()

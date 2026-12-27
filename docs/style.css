@@ -234,28 +234,53 @@ a:hover > .arrow { transform: translateX(4px); color: var(--accent) }
 
 /* ---------- CV ---------- */
 
-.cv { margin-top: 32px; padding: clamp(24px, 5vw, 72px); border-radius: var(--r-l); background: var(--card); box-shadow: var(--shadow) }
+.cv {
+  --paper: #fdfcf8; --edge: #e6e2d6;
+  position: relative; isolation: isolate; margin-top: 32px; padding: clamp(24px, 6vw, 88px); border-radius: 6px; background: var(--paper);
+  box-shadow: 0 1px 0 var(--edge), 0 2px 0 var(--edge), 0 3px 0 var(--edge), 0 4px 1px rgb(60 52 30 / .22), 0 40px 56px -40px rgb(60 52 30 / .42);
+}
+[data-theme='dark'] .cv { --paper: #171b19; --edge: #0a0c0b; box-shadow: inset 0 1px 0 #262c29, 0 1px 0 var(--edge), 0 2px 0 var(--edge), 0 3px 0 var(--edge) }
+/* the watermark: in the paper, and only seen where the light of the mouse falls */
+.cv::before {
+  content: ''; position: absolute; z-index: -1; inset: 0; pointer-events: none; opacity: 0; transition: opacity .6s ease-out;
+  --mark: rgb(120 104 62 / .1); background: radial-gradient(circle 300px at var(--x, 50%) var(--y, 50%), var(--mark), transparent);
+  -webkit-mask: url(img/mark.svg) center 62% / 560px no-repeat; mask: url(img/mark.svg) center 62% / 560px no-repeat;
+}
+.cv.lit::before { opacity: 1 }
+[data-theme='dark'] .cv::before { --mark: rgb(255 255 255 / .06) }
 .cv header { display: grid; grid-template-columns: 1fr auto; gap: 24px; align-items: start }
 .cv h1 { font-size: clamp(2.25rem, 1.6rem + 2.6vw, 3.5rem); line-height: 1.04; letter-spacing: -.045em }
-.cv header p { margin-top: 8px; color: var(--ink-2) }
+.cv header p { margin-top: 12px; font-size: 1.25rem; font-weight: 500; letter-spacing: -.01em }
+.cv header .place { margin-top: 0; font-size: 1rem; font-weight: 400; letter-spacing: 0; color: var(--ink-2) }
 .cv header img { width: 128px; height: 128px; border-radius: var(--r-m) }
-.cv .reach { display: flex; flex-wrap: wrap; gap: 0 24px; margin-top: 8px }
+.cv .reach { display: flex; flex-wrap: wrap; gap: 0 24px; margin-top: 16px }
 .cv .reach a { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; text-decoration: none; font-weight: 500; transition: color .18s ease-out }
-.cv .reach a:hover { color: var(--accent) }
 .cv .reach svg { width: 18px; height: 18px; flex: none }
-.cv .where { margin: -16px 0 24px }
-.cv .where.other { margin-top: 32px }
-.cv .summary { margin-top: 24px; max-width: 44em; font-size: 1.125rem }
-.cv h2 { margin: 48px 0 24px; font-size: 1.5rem }
-.cv .job { display: grid; gap: 24px }
-.cv .job li { display: grid; grid-template-columns: 176px 1fr; gap: 8px 32px }
-.cv .job h3 { font-size: 1.125rem }
-.cv .job p { max-width: 44em }
-.cv .job .when { color: var(--ink-2); font-variant-numeric: tabular-nums }
-.cv .job .mono { margin-top: 8px; font-size: .8125rem; color: var(--ink-2) }
-.cv dl { display: grid; grid-template-columns: 176px 1fr; gap: 16px 32px }
+.cv .summary { margin-top: 32px; max-width: 34em; font-size: clamp(1.25rem, 1.1rem + .6vw, 1.5rem); line-height: 1.4; letter-spacing: -.015em }
+.cv section { display: grid; grid-template-columns: 176px minmax(0, 1fr); align-items: baseline; gap: 32px; margin-top: 64px }
+.cv section > * { max-width: 47em }
+.cv h2 { font-size: 1.125rem; line-height: 1.5; letter-spacing: -.01em }
+.cv h3 { font-size: 1.125rem; line-height: 1.5; letter-spacing: -.01em }
+.cv .post { display: flex; justify-content: space-between; align-items: baseline; gap: 24px }
+.cv .when { flex: none; color: var(--ink-2); font-variant-numeric: tabular-nums }
+.cv .about, .cv .with { color: var(--ink-2) }
+.cv .about a, .cv .jobs b a { text-decoration-color: color-mix(in srgb, currentColor 35%, transparent); text-underline-offset: 4px; transition: color .18s ease-out }
+.cv .about a { margin-right: 8px }
+.cv a:hover { color: var(--accent) }
+.cv .jobs { display: grid; gap: 48px }
+.cv .jobs.short { gap: 8px }
+.cv .jobs ul { display: grid; gap: 12px; margin-top: 16px }
+/* no positioned words here: the PDF would write them after all the others, and a program that reads CVs would mix them up */
+.cv .jobs ul li { padding-left: 24px; text-indent: -24px }
+.cv .jobs ul li::before { content: '•'; display: inline-block; width: 24px; text-indent: 0; color: var(--ink-2) }
+.cv .jobs b { font-weight: 620 }
+.cv .with { font-size: .875rem }
+.cv li span.with { white-space: nowrap }
+.cv li, .cv dd { text-wrap: pretty }
+.cv .jobs > li > .with { margin-top: 12px; padding-left: 24px }
+.cv dl { display: grid; gap: 12px }
+.cv dl div { display: grid; grid-template-columns: 104px 1fr; gap: 24px }
 .cv dt { font-weight: 560 }
-.cv dd { max-width: 44em }
 .bar-cv { display: flex; justify-content: flex-end; padding-top: 32px }
 
 .lost { min-height: 60svh; display: grid; place-content: center; justify-items: start; gap: 16px }
@@ -313,9 +338,11 @@ a:hover > .arrow { transform: translateX(4px); color: var(--accent) }
   .lead-page .icon { order: -1 }
   .foot { flex-direction: column-reverse; gap: 24px }
   .example .stage { min-height: 360px }
-  .cv .job li, .cv dl { grid-template-columns: minmax(0, 1fr) }
-  .cv dl { gap: 4px }
-  .cv dd { margin-bottom: 16px }
+  .cv section { grid-template-columns: minmax(0, 1fr); gap: 16px; margin-top: 48px }
+  .cv h2 { font-size: 1.5rem; line-height: 1.2 }
+  .cv dl div { grid-template-columns: minmax(0, 1fr); gap: 0 }
+  .cv .post { display: block }
+  .cv header p { font-size: 1.125rem }
   .cv header img { width: 80px; height: 80px; border-radius: var(--r-s) }
 }
 @media (max-width: 359px) {
@@ -327,28 +354,34 @@ a:hover > .arrow { transform: translateX(4px); color: var(--accent) }
   *, *::before, *::after { transition: none !important; animation: none !important }
 }
 
-@page { size: A4; margin: 12mm 14mm }
+/* The PDF: one page, one column, headings with their usual names, so that a program that reads CVs gets every word in order. */
+@page { size: A4; margin: 17mm 19mm 14mm }
 @media print {
-  :root { --ground: #fff; --card: #fff; --shadow: none }
-  .top, .dock, .bar-cv, .foot, .desk, .skip { display: none !important }
-  body { padding: 0; font-size: 9.5pt; line-height: 1.4 }
+  :root { --ground: #fff; --card: #fff; --ink: #111413; --ink-2: #545b57; --shadow: none }
+  .top, .dock, .bar-cv, .foot, .desk, .skip, .cv header img, .cv .reach svg { display: none !important }
+  body { padding: 0; font-size: 9.25pt; line-height: 13pt }
   .text { width: 100% }
-  .cv { margin: 0; padding: 0; border-radius: 0 }
-  .cv h1 { font-size: 24pt }
-  .cv h2 { margin: 12pt 0 6pt; font-size: 13pt }
-  .cv .summary { margin-top: 8pt; font-size: 10.5pt }
-  .cv .where { margin: -4pt 0 8pt }
-  .cv .where.other { margin-top: 10pt }
-  .cv .reach { gap: 0 6mm; margin-top: 4pt }
-  .cv .reach a { min-height: 0; gap: 1.5mm }
-  .cv .reach svg { width: 3.2mm; height: 3.2mm }
-  .cv .job { gap: 7pt }
-  .cv .past { gap: 4pt }
-  .cv .past div { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 3mm }
-  .cv .job li, .cv dl { grid-template-columns: 34mm 1fr; gap: 2pt 6mm }
-  .cv .job h3 { font-size: 10.5pt }
-  .cv .job .mono { margin-top: 2pt; font-size: 8pt }
-  .cv dl { gap: 4pt 6mm }
+  .cv { margin: 0; padding: 0; border-radius: 0; background: none; box-shadow: none !important }
+  .cv::before { display: none }
+  .cv header { display: block }
+  .cv h1 { font-size: 27pt; line-height: 28pt }
+  .cv header p { margin-top: 5pt; font-size: 11.5pt; line-height: 15pt }
+  .cv header .place { font-size: 9.25pt; line-height: 13pt; margin-top: 1pt }
+  .cv .reach { gap: 0 5.5mm; margin-top: 4pt }
+  .cv .reach a { min-height: 0; font-weight: 450 }
+  .cv .summary { margin-top: 10pt; max-width: none; font-size: 11pt; line-height: 15.5pt; letter-spacing: -.01em }
+  .cv section { display: block; margin-top: 15pt }
+  .cv section > * { max-width: none }
+  .cv h2 { margin: 0 0 5pt; font-size: 12.5pt; line-height: 16pt; letter-spacing: -.02em }
+  .cv h3 { font-size: 10pt; line-height: 13pt }
+  .cv .jobs { gap: 9.5pt }
+  .cv .jobs.short { gap: 1pt }
+  .cv .jobs ul { gap: 2pt; margin-top: 3pt }
+  .cv .jobs ul li { padding-left: 3.6mm; text-indent: -3.6mm }
+  .cv .jobs ul li::before { width: 3.6mm }
+  .cv .with { font-size: 8.25pt }
+  .cv .jobs > li > .with { margin-top: 2pt; padding-left: 3.6mm }
+  .cv dl { gap: 1pt }
+  .cv dl div { grid-template-columns: 17mm 1fr; gap: 3mm }
   .cv li { break-inside: avoid }
-  .cv header img { display: none }
 }

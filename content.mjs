@@ -393,39 +393,113 @@ export const skillPage = {
 
 /* ---------- CV ---------- */
 
+// The order recruiters read in: role, company, dates, then results that can be checked. Every number is counted, none is rounded up.
 export const cv = {
   title: t('CV of Iskandar Qodirov, software developer in Tashkent', 'Iskandar Qodirov rezyumesi: Toshkentdagi dasturchi', 'Резюме: Искандар Кодиров, разработчик в Ташкенте'),
   description: t(
-    'CV of Iskandar Qodirov: .NET, C#, 1C, PostgreSQL, React, TypeScript, Python, Telegram bots, Linux servers. Projects, skills, PDF.',
-    'Iskandar Qodirov rezyumesi: .NET, C#, 1C, PostgreSQL, React, TypeScript, Python, Telegram botlar, Linux serverlar. Loyihalar, ko‘nikmalar, PDF.',
-    'Резюме Искандара Кодирова: .NET, C#, 1С, PostgreSQL, React, TypeScript, Python, Telegram-боты, Linux-серверы. Проекты, навыки, PDF.',
+    'CV of Iskandar Qodirov: .NET, C#, 1C, PostgreSQL, React, TypeScript, Python, Telegram bots, Linux servers. Experience, skills, PDF.',
+    'Iskandar Qodirov rezyumesi: .NET, C#, 1C, PostgreSQL, React, TypeScript, Python, Telegram botlar, Linux serverlar. Tajriba, ko‘nikmalar, PDF.',
+    'Резюме Искандара Кодирова: .NET, C#, 1С, PostgreSQL, React, TypeScript, Python, Telegram-боты, Linux-серверы. Опыт, навыки, PDF.',
   ),
   download: t('Download PDF', 'PDF yuklab olish', 'Скачать PDF'),
-  summary: t(
-    'Developer of business software: delivery, warehouses, shops. In .NET since 2023. At Tamal Soft I contribute to the team’s projects: APIs, web apps, Telegram, exchange with 1C and the servers they run on.',
-    'Biznes dasturlari dasturchisi: yetkazib berish, ombor, do‘kon. 2023-yildan beri .NET’da. Tamal Soft’da jamoa loyihalariga hissa qo‘shaman: API, veb-ilovalar, Telegram, 1C bilan almashinuv va serverlar.',
-    'Разработчик программ для бизнеса: доставка, склады, магазины. На .NET с 2023 года. В Tamal Soft участвую в проектах команды: API, веб-приложения, Telegram, обмен с 1С и серверы, на которых всё работает.',
-  ),
-  projects: t('Projects I contribute to', 'Hissa qo‘shayotgan loyihalarim', 'Проекты, в которых участвую'),
-  company: t('With the Tamal Soft team, Tashkent · 2026', 'Tamal Soft jamoasi bilan, Toshkent · 2026', 'В команде Tamal Soft, Ташкент · 2026'),
-  skills: t('Skills', 'Ko‘nikmalar', 'Навыки'),
-  earlier: t('Earlier work', 'Avvalgi ishlar', 'Прежняя работа'),
-  jobs: [
-    ['2024', t('.NET backend developer, Azhar', '.NET backend dasturchi, Azhar', '.NET бэкенд-разработчик, Azhar'), t('Core parts of the backend: data, APIs, work with the frontend team, code reviews.', 'Backendning asosiy qismlari: ma’lumotlar, API, frontend jamoasi bilan ishlash, kod tekshiruvi.', 'Основные части бэкенда: данные, API, работа с фронтенд-командой, код-ревью.')],
-    ['2023 – 2024', t('.NET developer, Neetron', '.NET dasturchi, Neetron', '.NET-разработчик, Neetron'), t('C# and .NET projects for clients.', 'Mijozlar uchun C# va .NET loyihalari.', 'Проекты на C# и .NET для клиентов.')],
-  ],
-  studies: t('Studies', 'Ta’lim', 'Обучение'),
-  courses: [
-    ['2023', t('.NET backend, Najot Ta’lim, Tashkent', '.NET backend, Najot Ta’lim, Toshkent', '.NET backend, Najot Ta’lim, Ташкент'), t('April to October', 'Apreldan oktabrgacha', 'С апреля по октябрь')],
-    ['2022 – 2023', t('Programming foundation, Najot Ta’lim, Tashkent', 'Dasturlash asoslari, Najot Ta’lim, Toshkent', 'Основы программирования, Najot Ta’lim, Ташкент'), t('October to March', 'Oktabrdan martgacha', 'С октября по март')],
-  ],
+  role: t('Software developer: .NET, 1C, web', 'Dasturchi: .NET, 1C, veb', 'Разработчик: .NET, 1С, веб'),
+  place: t('Tashkent, Uzbekistan', 'Toshkent, O‘zbekiston', 'Ташкент, Узбекистан'),
   contacts: t('Contacts', 'Aloqa', 'Контакты'),
-  groups: [
-    [t('Backend', 'Backend', 'Бэкенд'), 'C#, .NET, ASP.NET Core, EF Core, PostgreSQL, SQL Server, MySQL, Python'],
-    [t('1C', '1C', '1С'), t('Extensions, HTTP services, reports, exchange in JSON and XML', 'Kengaytmalar, HTTP-servislar, hisobotlar, JSON va XML almashinuvi', 'Расширения, HTTP-сервисы, отчёты, обмен JSON и XML')],
-    [t('Web', 'Veb', 'Веб'), 'TypeScript, React, Vue, Vite, Tailwind CSS, PWA'],
-    ['Telegram', t('Bots, Mini Apps', 'Botlar, Mini App', 'Боты, Mini Apps')],
-    [t('Servers', 'Serverlar', 'Серверы'), 'Linux, Docker, nginx, GitHub Actions'],
-    [t('Languages', 'Tillar', 'Языки'), t('Uzbek, English (comfortable at work), Russian (I read and understand it well, speak it simply)', 'O‘zbek, ingliz (ishda bemalol), rus (yaxshi tushunaman, sodda gaplashaman)', 'Узбекский, английский (свободно для работы), русский (хорошо понимаю и читаю, говорю просто)')],
+  summary: t(
+    'I work on software that warehouses, shops and drivers use all day: the API, the screens, the exchange with 1C and the server under it all.',
+    'Ombor, do‘kon va haydovchilar kun bo‘yi ishlatadigan dasturlar ustida ishlayman: API, ekranlar, 1C bilan almashinuv va hammasi turgan server.',
+    'Работаю над программами, которыми весь день пользуются склады, магазины и водители: API, экраны, обмен с 1С и сервер, на котором всё это держится.',
+  ),
+  experience: t('Experience', 'Ish tajribasi', 'Опыт работы'),
+  now: t('now', 'hozir', 'настоящее время'),
+  jobs: [
+    {
+      from: '2026', to: 'now', role: t('Software developer', 'Dasturchi', 'Разработчик'), company: 'MilliyMock',
+      about: t('Online mock exams for the national certificate', 'Milliy sertifikat uchun onlayn sinov imtihonlari', 'Пробные экзамены онлайн на национальный сертификат'), link: 'https://milliymock.uz/',
+      did: [
+        [null, t(
+          'Built an importer that turns PDF and Word test papers into ready questions: 2,913 from 33 papers so far.',
+          'PDF va Word’dagi testlarni tayyor savollarga aylantiradigan importer yaratdim: 33 ta fayldan 2 913 ta savol.',
+          'Сделал импортёр, который превращает тесты в PDF и Word в готовые вопросы: 2 913 из 33 файлов.',
+        )],
+        [null, t(
+          'Built the question bank they go into: the database, the API and the pages where students practise by topic.',
+          'Savollar bankining o‘zini yaratdim: baza, API va o‘quvchilar mavzular bo‘yicha mashq qiladigan sahifalar.',
+          'Сделал сам банк вопросов: базу данных, API и страницы, где ученики тренируются по темам.',
+        )],
+        [null, t(
+          'Added sign-in that renews itself and a second language: the whole site works in Uzbek and Russian.',
+          'O‘zi uzayadigan kirishni va ikkinchi tilni qo‘shdim: butun sayt o‘zbek va rus tillarida ishlaydi.',
+          'Добавил вход, который продлевается сам, и второй язык: весь сайт работает на узбекском и русском.',
+        )],
+      ],
+      stack: '.NET 8, PostgreSQL, Vue 3, Tailwind CSS',
+    },
+    {
+      from: '2026', to: 'now', role: t('Software developer', 'Dasturchi', 'Разработчик'), company: 'Tamal Soft',
+      about: t('Software company, Tashkent. In the team I contribute to:', 'Dasturiy ta’minot kompaniyasi, Toshkent. Jamoada shu loyihalarga hissa qo‘shaman:', 'Компания-разработчик, Ташкент. В команде участвую в проектах:'), link: 'https://tamalsoft.uz/',
+      did: [
+        ['Karvon', t(
+          'Delivery. Takes invoices from 1C, plans the day’s trips with one press and gives every driver theirs in Telegram. 364 automated tests.',
+          'Yetkazib berish. Fakturalarni 1C’dan oladi, kunlik reyslarni bitta tugma bilan rejalaydi, har bir haydovchiga reysini Telegram’da beradi. 364 ta avtomatik test.',
+          'Доставка. Берёт фактуры из 1С, одной кнопкой планирует рейсы на день и отдаёт каждому водителю его рейс в Telegram. 364 автотеста.',
+        ), '.NET 10, React 19'],
+        ['Xatla', t(
+          'Stock counting on a phone. Scan the shelf, scan the box, type the number, and 1C has it. In use at a pharmacy warehouse.',
+          'Telefonda inventarizatsiya. Katakcha va quti skanerlanadi, soni yoziladi, natija 1C’da. Dorixona omborida ishlatilmoqda.',
+          'Инвентаризация с телефона. Сканируете ячейку и коробку, вводите число, и оно уже в 1С. Работает на аптечном складе.',
+        ), 'React, TypeScript, 1C', 'https://demo.xatla.uz/'],
+        ['Aytpos', t(
+          'A till for building shops. The seller says the order aloud and the receipt fills itself; it keeps selling without internet. 547 automated tests.',
+          'Qurilish mollari do‘konlari uchun kassa. Sotuvchi buyurtmani aytadi, chek o‘zi to‘ladi; internetsiz ham sotaveradi. 547 ta avtomatik test.',
+          'Касса для строительных магазинов. Продавец произносит заказ, и чек заполняется сам; продаёт и без интернета. 547 автотестов.',
+        ), 'React, PostgreSQL', 'https://demo.aytpos.uz/'],
+        ['Deskpilot', t(
+          'Finds every new goods receipt in 1C within five minutes, runs seven checks on it and reports to Telegram with an Excel file.',
+          '1C’dagi har bir yangi kirimni besh daqiqa ichida topadi, yetti xil tekshiradi va Excel fayl bilan Telegram’ga hisobot beradi.',
+          'За пять минут находит в 1С каждый новый приход, делает семь проверок и присылает отчёт в Telegram с файлом Excel.',
+        ), 'Python, 1C COM'],
+        ['Savodim', t(
+          'The site of a course that teaches Arabic from zero, with 77 free video lessons.',
+          'Arab tilini noldan o‘rgatadigan kurs sayti, 77 ta bepul videodars bilan.',
+          'Сайт курса арабского с нуля, с 77 бесплатными видеоуроками.',
+        ), 'React, TypeScript', 'https://savodim.uz/'],
+        [t('Servers', 'Serverlar', 'Серверы'), t(
+          'Every update is tried on a copy of the data first and can be taken back. Backups, and an alert in Telegram when something stops.',
+          'Har bir yangilanish avval ma’lumotlar nusxasida sinaladi va ortga qaytarilishi mumkin. Zaxira nusxalar, biror narsa to‘xtasa, Telegram’da xabar.',
+          'Каждое обновление сначала проверяется на копии данных, и его можно откатить. Резервные копии и сообщение в Telegram, если что-то остановилось.',
+        ), 'Linux, nginx, Docker'],
+      ],
+    },
+    {
+      from: '2024', role: t('.NET backend developer', '.NET backend dasturchi', '.NET бэкенд-разработчик'), company: 'Azhar',
+      did: [[null, t(
+        'Worked on the core of the backend, its data model and APIs, with the frontend team; reviewed code.',
+        'Frontend jamoasi bilan backendning asosi, ma’lumotlar modeli va API ustida ishladim, kod tekshirdim.',
+        'С фронтенд-командой работал над основой бэкенда, моделью данных и API, проверял код коллег.',
+      )]],
+    },
+    {
+      from: '2023', to: '2024', role: t('.NET developer', '.NET dasturchi', '.NET-разработчик'), company: 'Neetron',
+      did: [[null, t(
+        'Delivered client projects in C#: web APIs with ASP.NET Core and desktop programs with WPF.',
+        'Mijozlar uchun C# loyihalarini topshirdim: ASP.NET Core’da web API va WPF’da kompyuter dasturlari.',
+        'Сдавал клиентские проекты на C#: web API на ASP.NET Core и настольные программы на WPF.',
+      )]],
+    },
   ],
+  skills: t('Skills', 'Ko‘nikmalar', 'Навыки'),
+  groups: [
+    [t('Backend', 'Backend', 'Бэкенд'), 'C#, .NET, ASP.NET Core, EF Core, Python, PostgreSQL, SQL Server, MySQL'],
+    [t('1C', '1C', '1С'), t('1C:Enterprise (ERP): extensions, HTTP services, reports, exchange in JSON and XML', 'Kengaytmalar, HTTP-servislar, hisobotlar, JSON va XML almashinuvi', 'Расширения, HTTP-сервисы, отчёты, обмен JSON и XML')],
+    [t('Web', 'Veb', 'Веб'), t('TypeScript, React, Vue, Vite, Tailwind CSS, PWA, Telegram bots and Mini Apps', 'TypeScript, React, Vue, Vite, Tailwind CSS, PWA, Telegram botlar va Mini App', 'TypeScript, React, Vue, Vite, Tailwind CSS, PWA, Telegram-боты и Mini Apps')],
+    [t('Servers', 'Serverlar', 'Серверы'), 'Linux, Docker, nginx, GitHub Actions'],
+  ],
+  studies: t('Education', 'Ta’lim', 'Образование'),
+  courses: [
+    { from: '2023', role: t('.NET backend', '.NET backend', '.NET backend'), company: 'Najot Ta’lim' },
+    { from: '2022', to: '2023', role: t('Programming foundation (C,\u00a0Python)', 'Dasturlash asoslari (C,\u00a0Python)', 'Основы программирования (C,\u00a0Python)'), company: 'Najot Ta’lim' },
+  ],
+  languages: t('Languages', 'Tillar', 'Языки'),
+  speaks: t('Uzbek. English, comfortable at work. Russian, reads and understands well, speaks simply.', 'O‘zbek. Ingliz: ishda bemalol. Rus: yaxshi o‘qiydi va tushunadi, sodda gaplashadi.', 'Узбекский. Английский: свободно для работы. Русский: хорошо читает и понимает, говорит просто.'),
 }
