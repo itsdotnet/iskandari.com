@@ -5,7 +5,7 @@ import { createHash } from 'node:crypto'
 import { fileURLToPath } from 'node:url'
 import sharp from 'sharp'
 import { LANGS, LANG_NAMES, LINKS, NAME, OTHER_SPELLINGS, SITE, cv, home, skillPage, skills, stages, story, ui, work } from './content.mjs'
-import { arrow, check, chevron, favicon, globe, icons, logo, moon, pauseIcon, playIcon, sun } from './icons.mjs'
+import { arrow, brands, check, chevron, favicon, globe, icons, logo, moon, pauseIcon, playIcon, sun } from './icons.mjs'
 
 const here = dirname(fileURLToPath(import.meta.url))
 const out = join(here, 'docs')
@@ -61,6 +61,8 @@ const jsonld = (page, lang) => {
       ]
   return JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replace(/</g, '\\u003c')
 }
+
+const reach = [['Telegram', LINKS.write], ['GitHub', LINKS.github], ['LinkedIn', LINKS.linkedin], ['X', LINKS.x]]
 
 /* ---------- the frame of every page ---------- */
 
@@ -126,9 +128,9 @@ ${LANGS.map((l) => `<link rel="alternate" hreflang="${l}" href="${url(l)}">`).jo
 ${body(to)}
 </main>
 <footer class="foot wrap">
-<div class="row"><a href="${LINKS.github}" ${outside(lang)}>GitHub</a><a href="${LINKS.linkedin}" ${outside(lang)}>LinkedIn</a><a href="${LINKS.x}" ${outside(lang)}>X</a><a href="${LINKS.company}${lang === 'uz' ? '' : `${lang}/`}" ${outside(lang)}>Tamal Soft</a><a href="${to(pageOf('cv').path(lang))}">${ui.cv[lang]}</a></div>
-<p>${esc(NAME[lang])}. ${ui.alsoWritten[lang]}: ${OTHER_SPELLINGS.filter((n) => n !== NAME[lang]).join(', ')}.</p>
-<p>${ui.counted[lang]}</p>
+<div><p>${esc(NAME[lang])}. ${ui.alsoWritten[lang]}: ${OTHER_SPELLINGS.filter((n) => n !== NAME[lang]).join(', ')}.</p>
+<p>${ui.counted[lang]}</p></div>
+<ul class="icons">${reach.map(([name, href]) => `<li><a class="round" href="${href}" title="${name}"${name === 'Telegram' ? ' data-stat="telegram"' : ''} target="_blank" rel="noopener"><span class="sr">${name}, ${ui.newTab[lang]}</span>${brands[name]}</a></li>`).join('')}</ul>
 </footer>
 <nav class="dock" aria-label="${ui.menu[lang]}"><a href="${nav[0][1]}">${nav[0][0]}</a><a href="${nav[2][1]}">${nav[2][0]}</a><a href="${nav[3][1]}"${here(nav[3][2])}>${nav[3][0]}</a><a class="main" href="${LINKS.write}" data-stat="telegram" ${outside(lang)}>${ui.writeShort[lang]}</a></nav>
 </body>
@@ -178,7 +180,7 @@ ${['xatla', 'aytpos', 'me', 'deskpilot'].map((k) => `<a data-place="${k}" href="
 </div></div>
 
 <section class="wrap" id="work">
-<div class="head"><h2>${home.workTitle[lang]}</h2><p class="quiet">${home.workText[lang]}</p></div>
+<div class="head"><h2>${home.workTitle[lang]}</h2><p class="quiet prose">${home.workText[lang].replace('Tamal Soft', `<a href="${LINKS.company}${lang === 'uz' ? '' : `${lang}/`}" target="_blank" rel="noopener">Tamal Soft</a>`)}</p></div>
 <div class="works">${work.map((p) => `<article class="card ${p.shape}" id="${p.key}">${picture(p, lang, to, sizes)}<div class="body"><p class="kind">${p.kind[lang]}</p><h3>${p.name}</h3><p class="words">${p.text[lang]}</p><p class="stack mono">${p.stack.join(' · ')}</p>${p.links.length ? `<div class="links">${projectLinks(p, lang)}</div>` : ''}</div></article>`).join('\n')}</div>
 </section>
 
@@ -208,7 +210,7 @@ ${contact(lang)}`
 }
 
 const cvBody = (lang) => (to) => `<div class="text"><div class="bar-cv">${button(to(`cv/iskandar-qodirov-${lang}.pdf`), cv.download[lang], 'main', 'download')}</div>
-<article class="cv"><header><div><h1>${esc(NAME[lang])}</h1><p>${ui.role[lang]}</p><ul class="reach" aria-label="${cv.contacts[lang]}">${[`${SITE}/${root(lang)}`, LINKS.write, LINKS.github, LINKS.linkedin].map((u) => `<li><a href="${u}">${u.replace(/^https:\/\/(www\.)?/, '').replace(/\/$/, '')}</a></li>`).join('')}</ul></div><img src="${to('img/iskandar-qodirov.jpg')}" width="1000" height="1000" alt="${esc(NAME[lang])}"></header>
+<article class="cv"><header><div><h1>${esc(NAME[lang])}</h1><p>${ui.role[lang]}</p><ul class="reach" aria-label="${cv.contacts[lang]}">${[['', `${SITE}/${root(lang)}`], ...reach.slice(0, 3)].map(([name, u]) => `<li><a href="${u}">${brands[name] ?? globe}<span>${u.replace(/^https:\/\/(www\.)?/, '').replace(/\/$/, '')}</span></a></li>`).join('')}</ul></div><img src="${to('img/iskandar-qodirov.jpg')}" width="1000" height="1000" alt="${esc(NAME[lang])}"></header>
 <p class="summary">${cv.summary[lang]}</p>
 <h2>${cv.projects[lang]}</h2><p class="quiet where">${cv.company[lang]}</p>
 <ol class="job">${work.map((p) => `<li><h3>${p.name}</h3><div><p>${p.text[lang]}</p><p class="mono">${p.stack.join(' · ')}</p></div></li>`).join('')}</ol>
