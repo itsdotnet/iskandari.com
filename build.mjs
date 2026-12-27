@@ -188,7 +188,7 @@ ${skillCards(skills, lang, to)}
 </section>
 
 <section class="wrap" id="about"><div class="me">
-<div class="photo"><picture><source srcset="${to('img/iskandar-qodirov.webp')}" type="image/webp"><img src="${to('img/iskandar-qodirov.jpg')}" width="460" height="460" alt="${esc(NAME[lang])}" loading="lazy"></picture></div>
+<div class="photo"><picture><source srcset="${to('img/iskandar-qodirov.webp')}" type="image/webp"><img src="${to('img/iskandar-qodirov.jpg')}" width="1000" height="1000" alt="${esc(NAME[lang])}" loading="lazy"></picture></div>
 <div class="past"><h2>${home.aboutTitle[lang]}</h2><p>${home.aboutText[lang]}</p>
 <ol class="years">${story.map((s) => `<li><span class="mono">${s.year}</span><p>${s.text[lang]}</p></li>`).join('')}</ol>
 ${button(to(pageOf('cv').path(lang)), ui.cv[lang], 'main')}</div>
@@ -208,7 +208,7 @@ ${contact(lang)}`
 }
 
 const cvBody = (lang) => (to) => `<div class="text"><div class="bar-cv">${button(to(`cv/iskandar-qodirov-${lang}.pdf`), cv.download[lang], 'main', 'download')}</div>
-<article class="cv"><header><div><h1>${esc(NAME[lang])}</h1><p>${ui.role[lang]}</p><ul class="reach" aria-label="${cv.contacts[lang]}">${[`${SITE}/${root(lang)}`, LINKS.write, LINKS.github, LINKS.linkedin].map((u) => `<li><a href="${u}">${u.replace(/^https:\/\/(www\.)?/, '').replace(/\/$/, '')}</a></li>`).join('')}</ul></div><img src="${to('img/iskandar-qodirov.jpg')}" width="460" height="460" alt="${esc(NAME[lang])}"></header>
+<article class="cv"><header><div><h1>${esc(NAME[lang])}</h1><p>${ui.role[lang]}</p><ul class="reach" aria-label="${cv.contacts[lang]}">${[`${SITE}/${root(lang)}`, LINKS.write, LINKS.github, LINKS.linkedin].map((u) => `<li><a href="${u}">${u.replace(/^https:\/\/(www\.)?/, '').replace(/\/$/, '')}</a></li>`).join('')}</ul></div><img src="${to('img/iskandar-qodirov.jpg')}" width="1000" height="1000" alt="${esc(NAME[lang])}"></header>
 <p class="summary">${cv.summary[lang]}</p>
 <h2>${cv.projects[lang]}</h2><p class="quiet where">${cv.company[lang]}</p>
 <ol class="job">${work.map((p) => `<li><h3>${p.name}</h3><div><p>${p.text[lang]}</p><p class="mono">${p.stack.join(' · ')}</p></div></li>`).join('')}</ol>
