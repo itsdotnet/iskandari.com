@@ -47,6 +47,8 @@ const person = (lang) => ({
   address: { '@type': 'PostalAddress', addressLocality: { en: 'Tashkent', uz: 'Toshkent', ru: 'Ташкент' }[lang], addressCountry: 'UZ' },
   worksFor: { '@type': 'Organization', name: 'Tamal Soft', url: LINKS.company },
   knowsAbout: ['1C:Enterprise', '.NET', 'C#', 'ASP.NET Core', 'PostgreSQL', 'React', 'TypeScript', 'Python', 'Telegram bots', 'Telegram Mini Apps', 'Linux', 'Docker'],
+  alumniOf: { '@type': 'EducationalOrganization', name: 'Najot Ta’lim', url: 'https://najottalim.uz/' },
+  knowsLanguage: ['uz', 'en', 'ru'],
   sameAs: [LINKS.github, LINKS.linkedin, LINKS.x],
 })
 
@@ -211,14 +213,19 @@ ${contact(lang)}`
 
 const jobs = (list, lang) => `<ol class="job">${list.map((p) => `<li><h3>${p.name}</h3><div><p>${p.text[lang]}</p><p class="mono">${p.stack.join(' · ')}</p></div></li>`).join('')}</ol>`
 
+const past = (list, lang) => `<ol class="job past">${list.map(([when, what, more]) => `<li><p class="when">${when}</p><div><h3>${what[lang]}</h3><p>${more[lang]}</p></div></li>`).join('')}</ol>`
+
 const cvBody = (lang) => (to) => `<div class="text"><div class="bar-cv">${button(to(`cv/iskandar-qodirov-${lang}.pdf`), cv.download[lang], 'main', 'download')}</div>
 <article class="cv"><header><div><h1>${esc(NAME[lang])}</h1><p>${ui.role[lang]}</p><ul class="reach" aria-label="${cv.contacts[lang]}">${[['', `${SITE}/${root(lang)}`], ...reach.slice(0, 3)].map(([name, u]) => `<li><a href="${u}">${brands[name] ?? globe}<span>${u.replace(/^https:\/\/(www\.)?/, '').replace(/\/$/, '')}</span></a></li>`).join('')}</ul></div><img src="${to('img/iskandar-qodirov.jpg')}?${stamp}" width="1000" height="1000" alt="${esc(NAME[lang])}"></header>
 <p class="summary">${cv.summary[lang]}</p>
-<h2>${cv.projects[lang]}</h2><p class="quiet where">${cv.company[lang]}</p>
-${jobs(work.filter((p) => !p.team), lang)}
-<p class="quiet where other">${cv.otherTeam[lang]}</p>
-${jobs(work.filter((p) => p.team), lang)}
+<h2>${cv.projects[lang]}</h2>${jobs(work.filter((p) => p.own), lang)}
+<p class="quiet where other">${cv.company[lang]}</p>
+${jobs(work.filter((p) => !p.own), lang)}
+<h2>${cv.earlier[lang]}</h2>
+${past(cv.jobs, lang)}
 <h2>${cv.skills[lang]}</h2><dl>${cv.groups.map(([name, list]) => `<dt>${words(name, lang)}</dt><dd>${words(list, lang)}</dd>`).join('')}</dl>
+<h2>${cv.studies[lang]}</h2>
+${past(cv.courses, lang)}
 </article></div>`
 
 /* ---------- everything together ---------- */

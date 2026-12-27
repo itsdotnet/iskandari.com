@@ -251,6 +251,7 @@ a:hover > .arrow { transform: translateX(4px); color: var(--accent) }
 .cv .job li { display: grid; grid-template-columns: 176px 1fr; gap: 8px 32px }
 .cv .job h3 { font-size: 1.125rem }
 .cv .job p { max-width: 44em }
+.cv .job .when { color: var(--ink-2); font-variant-numeric: tabular-nums }
 .cv .job .mono { margin-top: 8px; font-size: .8125rem; color: var(--ink-2) }
 .cv dl { display: grid; grid-template-columns: 176px 1fr; gap: 16px 32px }
 .cv dt { font-weight: 560 }
@@ -332,14 +333,16 @@ a:hover > .arrow { transform: translateX(4px); color: var(--accent) }
   .text { width: 100% }
   .cv { margin: 0; padding: 0; border-radius: 0 }
   .cv h1 { font-size: 24pt }
-  .cv h2 { margin: 14pt 0 7pt; font-size: 13pt }
+  .cv h2 { margin: 12pt 0 6pt; font-size: 13pt }
   .cv .summary { margin-top: 8pt; font-size: 10.5pt }
   .cv .where { margin: -4pt 0 8pt }
   .cv .where.other { margin-top: 10pt }
   .cv .reach { gap: 0 6mm; margin-top: 4pt }
   .cv .reach a { min-height: 0; gap: 1.5mm }
   .cv .reach svg { width: 3.2mm; height: 3.2mm }
-  .cv .job { gap: 8pt }
+  .cv .job { gap: 7pt }
+  .cv .past { gap: 4pt }
+  .cv .past div { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 3mm }
   .cv .job li, .cv dl { grid-template-columns: 34mm 1fr; gap: 2pt 6mm }
   .cv .job h3 { font-size: 10.5pt }
   .cv .job .mono { margin-top: 2pt; font-size: 8pt }
