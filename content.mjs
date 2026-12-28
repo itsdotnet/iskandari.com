@@ -40,9 +40,9 @@ export const ui = {
   newTab: t('opens in a new tab', 'yangi oynada ochiladi', 'откроется в новой вкладке'),
   alsoWritten: t('Also written', 'Boshqacha yozilishi', 'Другие варианты имени'),
   counted: t(
-    'Visits are counted without cookies, on our own server: which page, which button, phone or computer. Never who you are.',
-    'Tashriflar cookie’siz, o‘z serverimizda hisoblanadi: qaysi sahifa ochildi, qaysi tugma bosildi, telefondanmi yoki kompyuterdan. Kim ekaningiz yozib olinmaydi.',
-    'Посещения считаются без cookie, на нашем сервере: какую страницу открыли, какую кнопку нажали, с телефона или компьютера. Кто вы, не записывается.',
+    'Visits are counted without cookies, on our own server: which page, which button, phone or computer. Never who you are. To count devices, your browser keeps the day of your last visit; it is not sent to us.',
+    'Tashriflar cookie’siz, o‘z serverimizda hisoblanadi: qaysi sahifa ochildi, qaysi tugma bosildi, telefondanmi yoki kompyuterdan. Kim ekaningiz yozib olinmaydi. Nechta qurilmadan kirilganini sanash uchun brauzeringizda oxirgi marta kirgan kuningiz saqlanadi, u bizga yuborilmaydi.',
+    'Посещения считаются без cookie, на нашем сервере: какую страницу открыли, какую кнопку нажали, с телефона или компьютера. Кто вы, не записывается. Чтобы считать устройства, браузер хранит день вашего последнего визита, нам он не отправляется.',
   ),
   lost: t('This street isn’t on the map', 'Bu ko‘cha xaritada yo‘q', 'Такой улицы на карте нет'),
   lostText: t('The page moved or never existed.', 'Sahifa ko‘chirilgan yoki bunday sahifa bo‘lmagan.', 'Страница переехала, или её никогда не было.'),

@@ -1,6 +1,6 @@
 // The living city on the first screen: Tashkent at the hour it really is there, and four of my programs at work on one street.
-import { Paint, clamp, lightAt, mixHex, seeded, sunHours, tashkentNow } from './pixel.js?dc5e5d28'
-import { DESK, GATE, HALL, PLACES, WORLD, farHouses, landmarks, mountains, street } from './street.js?dc5e5d28'
+import { Paint, clamp, lightAt, mixHex, seeded, sunHours, tashkentNow } from './pixel.js?c0cefcd2'
+import { DESK, GATE, HALL, PLACES, WORLD, farHouses, landmarks, mountains, street } from './street.js?c0cefcd2'
 
 const REF = 244 // the place on the street that stands in the middle on a wide screen
 const STAGES = [['aytpos', 6.5], ['xatla', 6.5], ['karvon', 8], ['deskpilot', 6.5], ['me', 6.5]]

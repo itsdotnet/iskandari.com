@@ -205,9 +205,9 @@ a:hover > .arrow { transform: translateX(4px); color: var(--accent) }
 .desk { position: relative; min-height: 520px; border-radius: var(--r-l); overflow: hidden; isolation: isolate; background: #1a1433; color: #fff; --focus: #ffc21a }
 .desk canvas { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1 }
 .desk .words { width: min(100%, 560px); padding: clamp(24px, 4vw, 56px) }
-.desk h2 { font-size: clamp(2rem, 1.3rem + 2.8vw, 3.25rem) }
 .desk p { margin-top: 16px; font-size: 1.125rem; color: #e6e0ff }
 .desk .button { margin-top: 24px; background: linear-gradient(#fff, #e3e8f2); color: #0f1311; box-shadow: 0 8px 24px -8px rgb(0 0 0 / .5) }
+@media (max-width: 1139px) { .desk { min-height: 640px } } /* desk.js: the picture is under the words */
 
 .foot { margin: 32px auto 48px; display: flex; align-items: flex-start; justify-content: space-between; gap: 32px; color: var(--ink-2); font-size: .9375rem }
 .foot p { max-width: 70ch }
@@ -337,7 +337,6 @@ a:hover > .arrow { transform: translateX(4px); color: var(--accent) }
   .can .icon { width: 48px; height: 48px }
   .me .photo { min-height: 0; aspect-ratio: 1; border-radius: var(--r-m) }
   .years li { grid-template-columns: 56px 1fr }
-  .desk { min-height: 640px }
   .lead-page .icon { order: -1 }
   .foot { flex-direction: column-reverse; gap: 24px }
   .example .stage { min-height: 360px }

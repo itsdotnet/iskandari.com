@@ -1,6 +1,6 @@
 // The picture at the end of the page: the same window, from the inside. Night work, tea and a cat.
-import { Paint, clamp, lightAt, seeded, sunHours, tashkentNow } from './pixel.js?dc5e5d28'
-import { farHouses } from './street.js?dc5e5d28'
+import { Paint, clamp, lightAt, seeded, sunHours, tashkentNow } from './pixel.js?c0cefcd2'
+import { farHouses } from './street.js?c0cefcd2'
 
 const PANE = { x: 62, y: 16, w: 92, h: 60 }
 const OK = '#3ddc97'
@@ -129,18 +129,25 @@ export const startDesk = (root) => {
     dot(159 + look, -17, 2, shut ? 0.8 : 2, '#173a2a'); dot(164 + look, -17, 2, shut ? 0.8 : 2, '#173a2a'); dot(162, -14.5, 1.4, 1, '#ff9fae')
   }
 
+  const wordsEnd = () => {
+    const range = document.createRange()
+    return Math.max(...[...root.querySelectorAll('.words > *')].flatMap((part) => { range.selectNodeContents(part); return [...range.getClientRects()] }).map((line) => line.right))
+  }
   const resize = () => {
     const box = root.getBoundingClientRect()
     if (!box.width) return
     const dpr = Math.min(window.devicePixelRatio || 1, 2.5)
-    const phone = box.width < 768
+    const under = window.innerWidth < 1140 // the words are above the picture (style.css)
     canvas.width = Math.round(box.width * dpr)
     canvas.height = Math.round(box.height * dpr)
-    k = Math.max(1, Math.round((phone ? clamp(box.width / 178, 1.6, 3) : clamp(box.height / 132, 3, 4.4)) * dpr))
-    w = Math.ceil(canvas.width / k)
+    const least = under ? clamp(box.width / 178, 1.6, 3) : 3
+    k = Math.max(1, Math.round((under ? least : clamp(box.height / 132, 3, 4.4)) * dpr))
+    const place = () => { w = Math.ceil(canvas.width / k); a = under ? Math.round(w / 2 - 104) : w - 214 }
+    place()
+    // beside the words: smaller until the suzani, 8 dots from the picture's edge, leaves them 24 px
+    if (!under) while (((a + 8) * k) / dpr < wordsEnd() - box.left + 24 && k - 1 >= Math.floor(least * dpr)) { k--; place() }
     h = Math.ceil(canvas.height / k)
-    a = phone ? Math.round(w / 2 - 104) : Math.max(Math.round((560 * dpr) / k) - 44, w - 214)
-    floor = h - (phone ? 30 : 30)
+    floor = h - 30
     paint()
     draw()
   }
@@ -159,6 +166,7 @@ export const startDesk = (root) => {
   if (calm) time = 9
   root.addEventListener('pointermove', (e) => { look = e.clientX > root.getBoundingClientRect().left + ((a + 162) * k) / Math.min(window.devicePixelRatio || 1, 2.5) ? 1 : 0 })
   new ResizeObserver(resize).observe(root)
+  document.fonts.ready.then(resize)
   new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; run() }).observe(root)
   document.addEventListener('visibilitychange', run)
   root.jump = (seconds) => { time = seconds; draw() }

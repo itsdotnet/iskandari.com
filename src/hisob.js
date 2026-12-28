@@ -1,17 +1,20 @@
-// Counts visits and clicks for Tamal Soft's own statistics. No cookies, and nothing is kept in the visitor's browser.
+// Counts visits, clicks and devices for Tamal Soft's own statistics. No cookies. The visitor's browser keeps one thing: the day
+// on which it was last counted. That day is never sent.
 // Never sent: anything typed, phone numbers, whole addresses with what follows "?". Global Privacy Control is honoured.
 //   <script defer src="/hisob.js" data-site="example.uz"></script>
 // data-app: an app or a demo, where what people type can appear on the page: names inside tables and lists are not sent.
+// data-hide="/certificates/": what follows this address is typed by people, so * is sent for it. data-private on an element:
+// neither the names inside it are sent nor where its links lead.
 // data-page: the page's name, for a page that is shown at any address (404). data-to: another collector, for tests.
 (() => {
   'use strict'
-  const { site, to: test, page: fixed, app } = document.currentScript.dataset
+  const { site, to: test, page: fixed, app, hide } = document.currentScript.dataset
   const to = test || 'https://hisob.tamalsoft.uz/c'
   const root = document.documentElement
   const host = location.hostname.replace(/^www\./, '')
 
-  /* "Don't count this device": the panel sends the owner's browser here with #hisob=off. The site keeps that word, the only
-     thing it ever keeps, and sends the browser back. Only a page of the collector's own domain may ask for it. */
+  /* "Don't count this device": the panel sends the owner's browser here with #hisob=off. The site keeps that word and sends
+     the browser back. Only a page of the collector's own domain may ask for it. */
   const KEY = 'hisob'
   const from = document.referrer ? new URL(document.referrer) : null
   const wish = /^#hisob=(off|on)$/.exec(location.hash)?.[1]
@@ -25,8 +28,21 @@
   if (off || navigator.globalPrivacyControl || navigator.webdriver || (!test && host !== site)) return
 
   /** An address without what names a person or a record: no query, and * for numbers and codes. */
-  const plain = (path) => path.replace(/[^/]+/g, (part) => (/^\d+$|\d{5}|^[\da-f-]{16,}$|@|%40/i.test(part) ? '*' : part)).slice(0, 120)
+  const plain = (path) => path.replace(/[^/]+/g, (part, at) => (path.slice(0, at) === hide || /^\d+$|\d{5}|^[\da-f-]{16,}$|@|%40/i.test(part) ? '*' : part)).slice(0, 120)
   const here = () => fixed || plain(location.hash.startsWith('#/') ? `${location.pathname}${location.hash.split('?')[0]}` : location.pathname)
+
+  /* Devices. No device has a number: its browser keeps the day it was last counted, "2026-12-28" in Tashkent, and the first
+     message of another day says what it is the first of: d(ay), w(eek), m(onth), e(ver). The server only adds that up. */
+  const DAY = 'hisob-day'
+  const weekOf = (day) => Math.floor((Date.parse(day) / 86_400_000 + 3) / 7) // from Monday
+  const first = () => {
+    try {
+      const today = new Date(Date.now() + 18_000_000).toISOString().slice(0, 10), last = localStorage.getItem(DAY)
+      if (last === today) return
+      localStorage.setItem(DAY, today)
+      return last ? `d${weekOf(last) === weekOf(today) ? '' : 'w'}${last.slice(0, 7) === today.slice(0, 7) ? '' : 'm'}` : 'dwme'
+    } catch { /* it cannot remember: only its visits are counted */ }
+  }
 
   const touch = matchMedia('(pointer: coarse)').matches
   const device = !touch ? 'computer' : Math.min(screen.width, screen.height) < 600 ? 'phone' : 'tablet'
@@ -40,6 +56,7 @@
         d: device,
         w: innerWidth < 480 ? 's' : innerWidth < 1024 ? 'm' : innerWidth < 1440 ? 'l' : 'xl',
         z: Intl.DateTimeFormat().resolvedOptions().timeZone,
+        f: event.k === 'time' ? undefined : first(),
         ...event,
       }))
     } catch { /* counting must never disturb the site */ }
@@ -51,9 +68,12 @@
   let since = 0
   let used = true
   const query = new URLSearchParams(location.search)
-  let first = {
-    r: from && from.hostname.replace(/^www\./, '') !== host ? from.hostname : '',
+  const isInside = from?.hostname.replace(/^www\./, '') === host
+  let origin = {
+    r: from && !isInside ? from.hostname : '',
     u: ['utm_source', 'utm_medium', 'utm_campaign'].map((name) => (query.get(name) ?? '').slice(0, 60)),
+    // Was the site entered? Not when one of its own pages led here, and not when the page was loaded again or gone back to.
+    e: !isInside && performance.getEntriesByType('navigation')[0]?.type === 'navigate' ? 1 : undefined,
   }
   const stop = () => {
     const seconds = Math.round((performance.now() - since) / 1000)
@@ -65,8 +85,8 @@
     if (here() !== page) {
       if (page) stop()
       page = here()
-      send({ k: 'page', n: app === undefined ? document.title.slice(0, 120) : '', ...first })
-      first = {}
+      send({ k: 'page', n: app === undefined ? document.title.slice(0, 120) : '', ...origin })
+      origin = {}
     }
     since ||= performance.now()
   }
@@ -108,7 +128,7 @@
     return words(el.getAttribute('aria-label') || el.querySelector('h1,h2,h3,h4')?.innerText || el.innerText || el.title || el.querySelector('img[alt]')?.alt || (el.matches('input') ? el.value : ''))
   }
   const targetOf = (el) => {
-    if (!el.href || typeof el.href !== 'string') return ''
+    if (!el.href || typeof el.href !== 'string' || el.closest('[data-private]')) return ''
     const url = new URL(el.href)
     if (!url.protocol.startsWith('http')) return url.protocol // a phone number or an email stays here
     return `${url.host === location.host ? '' : url.host.replace(/^www\./, '')}${plain(url.pathname)}${plain(url.hash.split('?')[0])}`
