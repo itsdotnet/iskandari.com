@@ -134,7 +134,7 @@ ${body(to)}
 <p>${ui.counted[lang]}</p></div>
 <ul class="icons">${reach.map(([name, href]) => `<li><a class="round" href="${href}" title="${name}"${name === 'Telegram' ? ' data-stat="telegram"' : ''} target="_blank" rel="noopener"><span class="sr">${name}, ${ui.newTab[lang]}</span>${brands[name]}</a></li>`).join('')}</ul>
 </footer>
-<nav class="dock" aria-label="${ui.menu[lang]}"><a href="${nav[0][1]}">${nav[0][0]}</a><a href="${nav[2][1]}">${nav[2][0]}</a><a href="${nav[3][1]}"${here(nav[3][2])}>${nav[3][0]}</a><a class="main" href="${LINKS.write}" data-stat="telegram" ${outside(lang)}>${ui.writeShort[lang]}</a></nav>
+<nav class="dock"${page.key === 'home' ? ' data-away' : ''} aria-label="${ui.menu[lang]}"><a href="${nav[0][1]}">${nav[0][0]}</a><a href="${nav[2][1]}">${nav[2][0]}</a><a href="${nav[3][1]}"${here(nav[3][2])}>${nav[3][0]}</a><a class="main" href="${LINKS.write}" data-stat="telegram" ${outside(lang)}>${ui.writeShort[lang]}</a></nav>
 </body>
 </html>
 `
