@@ -50,7 +50,7 @@ export const ui = {
 
 export const stages = {
   aytpos: t('The seller says it aloud, the receipt fills itself', 'Sotuvchi aytadi, chek avtomatik to‘ldiriladi', 'Продавец диктует, чек заполняется автоматически'),
-  xatla: t('Shelves are counted on a phone, 1C gets the numbers', 'Ombor telefonda sanaladi, natija 1C’ga tushadi', 'Склад считают с телефона, результат в 1С'),
+  xatla: t('Counted on a phone, the manager sees it at once', 'Tovar telefonda sanaladi, natija darrov rahbarda', 'Считают телефоном, результат на компьютере'),
   karvon: t('The route follows real roads, the driver sees it in Telegram', 'Haydovchi o‘z marshrutini Telegramda ko‘radi', 'Водитель видит свой маршрут в Telegram'),
   deskpilot: t('Every delivery note is checked, day and night', 'Kirim hujjatlarini kechayu kunduz tekshiradi', 'Проверяет приходы круглосуточно'),
   me: t('And this window is mine. Probably deploying something', 'Bu mening derazam. Yana nimanidir deploy qilyapman shekilli', 'Это моё окно. Кажется, опять что-то деплою'),
@@ -124,15 +124,15 @@ export const work = [
   },
   {
     key: 'xatla', name: 'Xatla', shape: 'phone',
-    kind: t('Stock counting on a phone', 'Telefonda inventarizatsiya', 'Инвентаризация с телефона'),
+    kind: t('Warehouse stock and counting on a phone', 'Ombor hisobi va telefonda inventarizatsiya', 'Складской учёт и инвентаризация с телефона'),
     text: t(
-      'Scan the shelf, scan the box, type the number. 1C gets the result, and there is nothing to install.',
-      'Yacheykani skanerlaysiz, tovarni skanerlaysiz, sonini yozasiz. Natija 1C’ga tushadi. Telefonga hech narsa o‘rnatish shart emas.',
-      'Сканируете ячейку, сканируете товар, вводите количество. Результат попадает в 1С. Устанавливать на телефон ничего не нужно.',
+      'Shows what lies in which cell and how much is left. People scan and count with their phones, the manager sees the result on the computer. It doesn’t need 1C, but 1C can connect.',
+      'Qaysi tovar qaysi yacheykada turgani va nechta qolgani ko‘rinib turadi. Xodimlar telefonda skanerlab sanaydi, rahbar natijani kompyuterda ko‘radi. 1C shart emas, kerak bo‘lsa ulanadi.',
+      'Видно, какой товар в какой ячейке лежит и сколько его осталось. Сотрудники сканируют и считают телефоном, руководитель видит результат на компьютере. 1С не нужна, но подключить её можно.',
     ),
-    stack: ['React', 'TypeScript', 'ZXing', '1C HTTP'],
+    stack: ['Node.js', 'PostgreSQL', 'React', 'TypeScript'],
     phone: 'xatla-cells', languages: 'all',
-    phoneAlt: t('Xatla: medicines in a cell and their counted number', 'Xatla: yacheykadagi dorilar va sanalgan soni', 'Xatla: лекарства в ячейке и посчитанное количество'),
+    phoneAlt: t('Xatla: goods in a cell and their counted number', 'Xatla: yacheykadagi tovarlar va sanalgan soni', 'Xatla: товары в ячейке и посчитанное количество'),
     links: [{ key: 'tryDemo', url: 'https://demo.xatla.uz/' }, { key: 'site', url: 'https://xatla.uz/' }],
   },
   {
@@ -212,15 +212,15 @@ export const skills = [
     ],
     story: t(
       [
-        'Xatla is a good example. A pharmacy warehouse used to be counted on paper and then typed into 1C. Now people scan the shelf and the box with an ordinary phone, and the numbers arrive in 1C through an HTTP service.',
+        'The first version of Xatla is a good example. A pharmacy warehouse used to be counted on paper and then typed into 1C. Now people scan the shelf and the box with an ordinary phone, and the numbers arrive in 1C through an HTTP service.',
         'The computer with 1C has no address on the internet. It opens an encrypted connection to the server itself, so nobody can knock on it from outside.',
       ],
       [
-        'Masalan, Xatla. Oldin dorixona omboridagi tovarlar qog‘ozda sanalib, keyin 1C’ga qo‘lda kiritilardi. Hozir xodim oddiy telefon bilan yacheyka va tovarni skanerlaydi, soni HTTP-servis orqali to‘g‘ridan-to‘g‘ri 1C’ga tushadi.',
+        'Masalan, Xatlaning birinchi versiyasi. Oldin dorixona omboridagi tovarlar qog‘ozda sanalib, keyin 1C’ga qo‘lda kiritilardi. Hozir xodim oddiy telefon bilan yacheyka va tovarni skanerlaydi, soni HTTP-servis orqali to‘g‘ridan-to‘g‘ri 1C’ga tushadi.',
         '1C turgan kompyuter internetga ochiq emas. Server bilan shifrlangan ulanishni uning o‘zi o‘rnatadi, shuning uchun tashqaridan kirib bo‘lmaydi.',
       ],
       [
-        'Например, Xatla. Раньше аптечный склад считали на бумаге, а потом вручную вбивали в 1С. Сейчас сотрудник сканирует ячейку и товар обычным телефоном, и количество через HTTP-сервис сразу попадает в 1С.',
+        'Например, первая версия Xatla. Раньше аптечный склад считали на бумаге, а потом вручную вбивали в 1С. Сейчас сотрудник сканирует ячейку и товар обычным телефоном, и количество через HTTP-сервис сразу попадает в 1С.',
         'Компьютер с 1С не открыт в интернет. Он сам устанавливает зашифрованное соединение с сервером, поэтому снаружи к нему не подключиться.',
       ],
     ),
@@ -445,10 +445,10 @@ export const cv = {
           'Система доставки. Накладные приходят из 1С, рейсы на день распределяются одной кнопкой, водитель видит свой рейс в Telegram. 364 автотеста.',
         ), '.NET 10, React 19'],
         ['Xatla', t(
-          'Stock counting on a phone. Scan the shelf, scan the box, type the number, and 1C has it. In use at a pharmacy warehouse.',
-          'Telefonda inventarizatsiya. Yacheyka va tovar skanerlanadi, soni kiritiladi, natija darrov 1C’ga tushadi. Dorixona omborida ishlatilyapti.',
-          'Инвентаризация с телефона. Сканируют ячейку и товар, вводят количество, результат сразу в 1С. Работает на аптечном складе.',
-        ), 'React, TypeScript, 1C', 'https://demo.xatla.uz/'],
+          'Warehouse stock, counted with a phone; the manager sees the result on the computer. The first version is in use at a pharmacy warehouse.',
+          'Ombor hisobi va telefonda inventarizatsiya, natijani rahbar kompyuterda ko‘radi. Birinchi versiyasi dorixona omborida ishlatilyapti.',
+          'Складской учёт и инвентаризация с телефона, руководитель видит результат на компьютере. Первая версия работает на аптечном складе.',
+        ), 'Node.js, React', 'https://demo.xatla.uz/'],
         ['Aytpos', t(
           'A till for building shops. The seller says the order aloud and the receipt fills itself; it keeps selling without internet. 547 automated tests.',
           'Qurilish mollari do‘konlari uchun kassa dasturi. Buyurtmani ovoz bilan kiritsa bo‘ladi, internet yo‘q paytda ham ishlaydi. 547 ta avtotest.',

@@ -17,8 +17,8 @@ for (const lang of LANGS) {
   const page = await browser.newPage({ viewport: { width: 1200, height: 630 }, locale: 'en-US', colorScheme: 'light' })
   await page.goto(root)
   await page.addStyleTag({ content: `.top,.go,.bar{display:none!important}.wrap{width:100%!important}.city{height:630px!important;border-radius:0!important}
-    .city-text{left:64px!important;top:56px!important;max-width:900px!important}.city-text .role{font-size:26px!important}.city h1{font-size:92px!important}.city .lead{font-size:30px!important;max-width:22em!important}` })
-  await page.evaluate(() => { const b = document.createElement('p'); b.textContent = 'iskandari.com'; b.style.cssText = 'position:absolute;right:48px;top:56px;font:560 26px Geist'; document.querySelector('.city').append(b) })
+    .city-text{left:64px!important;top:56px!important;max-width:900px!important}.city-text .role{font-size:26px!important}.city h1{font-size:92px!important}.city .lead{font-size:30px!important;max-width:20.4em!important}` })
+  await page.evaluate(() => { const b = document.createElement('p'); b.textContent = 'iskandari.com'; b.style.cssText = 'position:absolute;right:48px;top:56px;font:560 26px Inter'; document.querySelector('.city').append(b) })
   await page.waitForTimeout(800)
   await page.evaluate(() => { document.querySelector('[data-pause]').click(); document.querySelector('[data-city]').jump(3, 1135) })
   await page.waitForTimeout(300)
