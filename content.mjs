@@ -124,15 +124,15 @@ export const work = [
   },
   {
     key: 'xatla', name: 'Xatla', shape: 'phone',
-    kind: t('Warehouse stock and counting on a phone', 'Ombor hisobi va telefonda inventarizatsiya', 'Складской учёт и инвентаризация с телефона'),
+    kind: t('A program for the whole warehouse', 'Butun ombor uchun dastur', 'Программа для всего склада'),
     text: t(
-      'Shows what lies in which cell and how much is left. People scan and count with their phones, the manager sees the result on the computer. It doesn’t need 1C, but 1C can connect.',
-      'Qaysi tovar qaysi yacheykada turgani va nechta qolgani ko‘rinib turadi. Xodimlar telefonda skanerlab sanaydi, rahbar natijani kompyuterda ko‘radi. 1C shart emas, kerak bo‘lsa ulanadi.',
-      'Видно, какой товар в какой ячейке лежит и сколько его осталось. Сотрудники сканируют и считают телефоном, руководитель видит результат на компьютере. 1С не нужна, но подключить её можно.',
+      'Receiving, putting away, picking orders, checking, shipping and stock counts in one program. People see on the phone which cell to go to and how much to take, and the manager follows the work on a computer. It doesn’t need 1C, but 1C can connect.',
+      'Tovarni qabul qilish, joylashtirish, buyurtma yig‘ish, tekshirish, jo‘natish va inventarizatsiya bitta dasturda. Xodim qaysi yacheykaga borishni va nechta olishni telefonda ko‘radi, rahbar hamma ishni kompyuterda kuzatib turadi. 1C shart emas, kerak bo‘lsa ulanadi.',
+      'Приёмка, размещение, сборка заказов, контроль, отгрузка и инвентаризация в одной программе. Сотрудник видит на телефоне, к какой ячейке идти и сколько взять, а руководитель следит за работой с компьютера. 1С не нужна, но подключить её можно.',
     ),
     stack: ['Node.js', 'PostgreSQL', 'React', 'TypeScript'],
-    phone: 'xatla-cells', languages: 'all',
-    phoneAlt: t('Xatla: goods in a cell and their counted number', 'Xatla: yacheykadagi tovarlar va sanalgan soni', 'Xatla: товары в ячейке и посчитанное количество'),
+    phone: 'xatla-pick', languages: 'all',
+    phoneAlt: t('Xatla: a picking job on the phone, cell by cell', 'Xatla: telefonda buyurtma yig‘ish, olinadigan tovarlar va yacheykalari', 'Xatla: сборка заказа на телефоне, товары и их ячейки'),
     links: [{ key: 'tryDemo', url: 'https://demo.xatla.uz/' }, { key: 'site', url: 'https://xatla.uz/' }],
   },
   {
@@ -445,9 +445,9 @@ export const cv = {
           'Система доставки. Накладные приходят из 1С, рейсы на день распределяются одной кнопкой, водитель видит свой рейс в Telegram. 364 автотеста.',
         ), '.NET 10, React 19'],
         ['Xatla', t(
-          'Warehouse stock, counted with a phone; the manager sees the result on the computer. The first version is in use at a pharmacy warehouse.',
-          'Ombor hisobi va telefonda inventarizatsiya, natijani rahbar kompyuterda ko‘radi. Birinchi versiyasi dorixona omborida ishlatilyapti.',
-          'Складской учёт и инвентаризация с телефона, руководитель видит результат на компьютере. Первая версия работает на аптечном складе.',
+          'A program for the whole warehouse: receiving, picking, shipping and stock counts with a phone. Its first version, for counting, is in use at a pharmacy warehouse.',
+          'Butun ombor uchun dastur: qabul qilish, buyurtma yig‘ish, jo‘natish va inventarizatsiya telefonda bajariladi. Inventarizatsiya uchun qilingan birinchi versiyasi dorixona omborida ishlatilyapti.',
+          'Программа для всего склада: приёмка, сборка заказов, отгрузка и инвентаризация с телефона. Первая версия, только для инвентаризации, работает на аптечном складе.',
         ), 'Node.js, React', 'https://demo.xatla.uz/'],
         ['Aytpos', t(
           'A till for building shops. The seller says the order aloud and the receipt fills itself; it keeps selling without internet. 547 automated tests.',
